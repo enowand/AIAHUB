@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a10">
+  <meta name="description" content="Explore sports, teams and student activities at AIA Hub.">
+  <title>Sports | AIA Hub</title>
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="sports.css">
+  <script src="sports-data.js" defer></script>
+  <script src="sports.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="guard.js" defer></script>
+  <script src="portal-common.js" defer></script>
+<link rel="icon" type="image/png" href="assets/aia-logo.png">
+</head>
+<body data-page="sports" data-theme="dark">
+  <div class="rainbow-stripe" aria-hidden="true"></div>
+  <div class="home-shell">
+    <header class="topbar">
+      <a class="brand" href="home.html" aria-label="AIA Hub home"><span class="brand-mark"><img src="assets/aia-logo.png" alt=""></span><span class="brand-name" aria-hidden="true"><b>A</b><b>I</b><b>A</b><i> </i><b>H</b><b>u</b><b>b</b></span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link red" href="home.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg><span>Home</span></a>
+        <a class="nav-link orange" href="sports.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 4 3.5 3 4.5-1M21 11l-4 2-1 5m-12-7 4 1 2 5"/></svg><span>Sports</span></a>
+        <a class="nav-link yellow" href="gallery.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m5 18 5-5 4 4 3-3 4 4"/></svg><span>Gallery</span></a>
+        <a class="nav-link teal" href="exercise.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11m11-11v11M3 9v6m18-6v6M6.5 12h11"/></svg><span>Exercise</span></a>
+        <a class="nav-link blue" href="about.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>About</span></a>
+        <a class="nav-link pink" href="contact.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Contact</span></a>
+      </nav>
+      <div class="account-actions"><button class="theme-toggle" type="button" aria-label="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2"/></svg></button><a class="login-link" href="login.html">Log in</a><a class="signup-link" href="signup.html">Sign up</a></div>
+    </header>
+    <main class="sports-page">
+      <section class="category-hero">
+        <div class="category-copy"><p class="eyebrow"><span class="eyebrow-dot"></span> AIA SCHOOL SPORTS</p><h1>Find your <span>game.</span></h1><p>What sports do you like? Find a place to play, a team to cheer for and a new challenge to take on.</p><a class="hero-link" href="#sports-categories">Explore all sports <span>↓</span></a></div>
+        <div class="hero-orbit" aria-hidden="true"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="orbit-ball" aria-hidden="true"></span><span class="orbit-star">✦</span><span class="orbit-label">ONE SCHOOL<br>EVERY SPORT</span></div>
+        <div class="category-snapshot"><div><strong>07</strong><span>ways to play</span></div><div><strong>01</strong><span>school community</span></div><div><strong>∞</strong><span>room to grow</span></div></div>
+      </section>
+      <section class="category-heading" id="sports-categories"><div><p class="eyebrow">Pick your category</p><h2>Which sport feels like you?</h2></div><span class="category-hint">Tap a sport to see its teams, players and updates <b>↗</b></span></section>
+      <section class="sport-grid" id="sport-grid" aria-label="Sports categories">
+        <a class="sport-tile" href="football.html" style="--tile-tone:#ff5964"><div class="sport-art"><span class="sport-index">01</span><img src="assets/sport-thumbnails/football.png" alt="Football resting on a grassy pitch"></div><div class="sport-card-copy"><div><h3>Football</h3><p>Move together. Make every moment count.</p></div><span class="sport-card-arrow" aria-hidden="true">↗</span></div></a>
+        <a class="sport-tile" href="basketball.html" style="--tile-tone:#ff9329"><div class="sport-art"><span class="sport-index">02</span><img src="assets/sport-thumbnails/basketball.png" alt="Basketball on a wooden court"></div><div class="sport-card-copy"><div><h3>Basketball</h3><p>Own the court. Rise as a team.</p></div><span class="sport-card-arrow" aria-hidden="true">↗</span></div></a>
+        <a class="sport-tile" href="table-tennis.html" style="--tile-tone:#299bff"><div class="sport-art"><span class="sport-index">03</span><img src="assets/sport-thumbnails/table-tennis.png" alt="Table tennis paddles and balls"></div><div class="sport-card-copy"><div><h3>Table Tennis</h3><p>Quick hands. Clear focus.</p></div><span class="sport-card-arrow" aria-hidden="true">↗</span></div></a>
+        <a class="sport-tile" href="volleyball.html" style="--tile-tone:#ffd52e"><div class="sport-art"><span class="sport-index">04</span><img src="assets/sport-thumbnails/volleyball.png" alt="Volleyballs ready for play"></div><div class="sport-card-copy"><div><h3>Volleyball</h3><p>Rise as one. Play every point.</p></div><span class="sport-card-arrow" aria-hidden="true">↗</span></div></a>
+        <a class="sport-tile" href="netball.html" style="--tile-tone:#ff3ca7"><div class="sport-art"><span class="sport-index">05</span><img src="assets/sport-thumbnails/netball.png" alt="Netball hoop and net"></div><div class="sport-card-copy"><div><h3>Netball</h3><p>Move together. Make every pass count.</p></div><span class="sport-card-arrow" aria-hidden="true">↗</span></div></a>
+        <a class="sport-tile" href="swimming.html" style="--tile-tone:#08cdbd"><div class="sport-art"><span class="sport-index">06</span><img src="assets/sport-thumbnails/swimming.png" alt="Indoor swimming pool lanes"></div><div class="sport-card-copy"><div><h3>Swimming</h3><p>Find your rhythm. Go the distance.</p></div><span class="sport-card-arrow" aria-hidden="true">↗</span></div></a>
+        <a class="sport-tile" href="chess.html" style="--tile-tone:#9562ff"><div class="sport-art"><span class="sport-index">07</span><img src="assets/sport-thumbnails/chess.png" alt="Chess pieces on a board"></div><div class="sport-card-copy"><div><h3>Chess</h3><p>Think a move ahead. Keep learning.</p></div><span class="sport-card-arrow" aria-hidden="true">↗</span></div></a>
+      </section>
+      <section class="sports-invite"><span class="invite-icon">✦</span><div><strong>Your next team starts here.</strong><p>Choose a sport, explore the squads and request to join.</p></div><a href="signup.html">Join AIA Hub <span>→</span></a></section>
+    </main>
+    <footer class="page-footer"><span>One school. Every sport.</span><span>AIA Hub</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

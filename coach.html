@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10141b">
+  <title>Coach Dashboard | AIA Hub</title>
+  
+  <link rel="stylesheet" href="account.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="coach.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="guard.js" defer></script>
+  <script src="portal-common.js" defer></script>
+  <script src="sports-data.js" defer></script>
+  <script src="coach.js" defer></script>
+<link rel="icon" type="image/png" href="assets/aia-logo.png">
+</head>
+<body data-theme="dark" data-require-role="coach">
+  <div class="rainbow-stripe" aria-hidden="true"></div>
+
+  <div class="home-shell">
+    <header class="topbar">
+      <a class="brand" href="coach.html" aria-label="AIA Hub coach dashboard">
+        <span class="brand-mark"><img src="assets/aia-logo.png" alt=""></span>
+        <span class="brand-name" aria-hidden="true">
+          <b>A</b><b>I</b><b>A</b><i> </i><b>H</b><b>u</b><b>b</b>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link blue" href="coach.html" aria-current="page"><span>Coach Hub</span></a>
+        <a class="nav-link purple" href="coach-profile.html"><span>My Profile</span></a>
+        <a class="nav-link red" href="home.html"><span>Home</span></a>
+        <a class="nav-link orange" href="sports.html"><span>Sports</span></a>
+        <a class="nav-link teal" href="exercise.html"><span>Exercise</span></a>
+      </nav>
+
+      <div class="account-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2"/></svg>
+        </button>
+        <a class="login-link" href="coach.html">Dashboard</a>
+        <a class="signup-link" href="login.html" data-aia-logout>Log out</a>
+      </div>
+    </header>
+
+    <main class="page-content portal-main coach-workspace" id="coach-dashboard">
+      <section class="coach-welcome">
+        <div><span class="coach-eyebrow">COACH SPACE</span><h1>Welcome back, <span id="coach-display-name">Coach</span></h1><p id="coach-meta-line">Your squads, activity and updates in one place.</p></div>
+        <div class="coach-welcome-actions">
+          <div class="coach-notification-wrap" id="coach-notification-wrap">
+            <button class="coach-notification-trigger" id="coach-notification-trigger" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="coach-notification-popover">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+              <span class="coach-notification-count" id="coach-notification-count" hidden>0</span>
+            </button>
+            <section class="coach-notification-popover" id="coach-notification-popover" aria-label="Coach notifications" hidden>
+              <header><div><span class="coach-eyebrow">UPDATES</span><h2>Notifications</h2></div><span class="coach-notification-summary" id="coach-notification-summary">All caught up</span></header>
+              <div class="coach-notification-list" id="coach-notification-list" aria-live="polite"></div>
+              <a class="coach-notification-all" href="coach.html?view=requests">Review join requests <span aria-hidden="true">→</span></a>
+            </section>
+          </div>
+          <a class="portal-btn" href="sports.html">Explore sports</a><a class="portal-btn" href="exercise.html">Training library</a>
+        </div>
+      </section>
+      <nav class="coach-nav" aria-label="Coach dashboard pages">
+        <a href="coach.html" data-coach-view="overview">Overview</a><a href="coach.html?view=requests" data-coach-view="requests">Join requests <span id="coach-nav-pending">0</span></a><a href="coach.html?view=attendance" data-coach-view="attendance">Attendance</a><a href="coach.html?view=stats" data-coach-view="stats">Player stats</a><a href="coach.html?view=announcements" data-coach-view="announcements">Announcements</a><a href="coach.html?view=sessions" data-coach-view="sessions">Sessions</a><a href="coach.html?view=roster" data-coach-view="roster">Roster + leaders</a>
+      </nav>
+      <p class="coach-sync-note" id="coach-sync-note" hidden><strong>Some shared coach data could not load.</strong> <span id="coach-sync-copy">If this login can open Coach Hub, the coach role is likely already set. If the coach records setup has not been applied, run <a href="coach-records-schema.sql" download>coach-records-schema.sql</a> once in Supabase after the Account roles and permissions schema. If it has already been run, check the error details below.</span><span class="coach-sync-details" id="coach-sync-details" hidden></span></p>
+      <div class="coach-view" id="coach-view-root" aria-live="polite">
+        <section class="coach-view-panel" data-view-panel="overview">
+          <header class="coach-page-heading"><div><span class="coach-eyebrow">YOUR CLUB AT A GLANCE</span><h2>Coach overview</h2><p>Handle today’s important tasks, then open a section for the details.</p></div><span class="coach-date" id="coach-today"></span></header>
+          <div class="coach-metric-grid">
+            <a class="coach-metric metric-pink" href="coach.html?view=requests"><span>Awaiting approval</span><strong id="coach-kpi-pending">0</strong><small>Student requests to review</small><i aria-hidden="true">↗</i></a>
+            <a class="coach-metric metric-green" href="coach.html?view=attendance"><span>Players in squads</span><strong id="coach-kpi-approved">0</strong><small>Coach-approved registrations</small><i aria-hidden="true">↗</i></a>
+            <a class="coach-metric metric-orange" href="coach.html?view=attendance"><span>Attendance marked</span><strong id="coach-kpi-attendance">0</strong><small>Entries saved on this device</small><i aria-hidden="true">↗</i></a>
+            <a class="coach-metric metric-purple" href="coach.html?view=stats"><span>Player records</span><strong id="coach-kpi-stats">0</strong><small>Performance updates recorded</small><i aria-hidden="true">↗</i></a>
+          </div>
+          <div class="coach-overview-columns">
+            <section class="coach-panel-card"><header class="coach-panel-heading"><div><span class="coach-eyebrow">NEXT ACTION</span><h3>Requests to review</h3></div><a href="coach.html?view=requests">Open requests ↗</a></header><div id="coach-overview-requests"></div></section>
+            <section class="coach-panel-card"><header class="coach-panel-heading"><div><span class="coach-eyebrow">QUICK ACCESS</span><h3>Manage your squads</h3></div></header><div class="coach-shortcuts"><a href="coach.html?view=attendance"><b class="shortcut-icon shortcut-green">✓</b><span><strong>Take attendance</strong><small>Mark present, late or absent</small></span><i>↗</i></a><a href="coach.html?view=stats"><b class="shortcut-icon shortcut-yellow">↗</b><span><strong>Update a player record</strong><small>Goals, wins, points and more</small></span><i>↗</i></a><a href="coach.html?view=announcements"><b class="shortcut-icon shortcut-blue">✦</b><span><strong>Send an announcement</strong><small>Share an update with a squad</small></span><i>↗</i></a></div></section>
+          </div>
+          <section class="coach-panel-card coach-recent-card"><header class="coach-panel-heading"><div><span class="coach-eyebrow">LATEST</span><h3>Recent coach updates</h3></div></header><div id="coach-overview-recent"></div></section>
+          <section class="coach-panel-card coach-leaders-card"><header class="coach-panel-heading"><div><span class="coach-eyebrow">SEASON LEADERS</span><h3>Top scorers by sport</h3></div><a href="coach.html?view=stats">Update stats ↗</a></header><div class="coach-scoring-leaders" id="coach-scoring-leaders"></div></section>
+        </section>
+        <section class="coach-view-panel" data-view-panel="requests" hidden><header class="coach-page-heading"><div><span class="coach-eyebrow">SQUAD INTAKE</span><h2>Join requests</h2><p>Review each student request and approve or decline it.</p></div></header><div class="coach-panel-card"><div class="coach-filter-row"><label>Filter by sport<select id="coach-sport-filter"><option value="all">All sports</option><option value="football">Football</option><option value="basketball">Basketball</option><option value="table-tennis">Table Tennis</option><option value="volleyball">Volleyball</option><option value="netball">Netball</option><option value="swimming">Swimming</option><option value="chess">Chess</option></select></label><span id="coach-request-count"></span></div><p class="coach-feedback" id="coach-action-feedback" role="status"></p><div class="coach-record-list" id="coach-registrations-list"></div></div></section>
+        <section class="coach-view-panel" data-view-panel="attendance" hidden>
+  <header class="coach-page-heading"><div><span class="coach-eyebrow">TEAM CARE</span><h2>Weekly attendance</h2><p>Choose a sport and week, tick every player who attended, then save the full register.</p></div></header>
+  <div class="coach-two-column">
+    <section class="coach-panel-card">
+      <form class="coach-form" id="coach-attendance-form">
+        <div class="coach-form-row attendance-form-row">
+          <label>Sport<select name="sport" id="attendance-sport" required></select></label>
+          <label>Week starting (Monday)<input name="date" id="attendance-week" type="date" required><small class="coach-form-help">The whole squad register is saved for this week.</small></label>
+        </div>
+        <label>Session note<input name="note" type="text" placeholder="e.g. Monday training · fitness and drills"></label>
+        <div class="coach-panel-heading"><h3>Squad roll call</h3><span id="attendance-roster-count">Choose a sport</span></div>
+        <div class="coach-attendance-roster" id="attendance-roster"></div>
+        <button class="portal-btn primary" type="submit">Save this week’s attendance</button>
+        <p class="coach-feedback" id="attendance-feedback" role="status"></p>
+      </form>
+    </section>
+    <section class="coach-panel-card">
+      <header class="coach-panel-heading"><div><span class="coach-eyebrow">SAVED REGISTERS</span><h3>Recent attendance</h3></div></header>
+      <div id="attendance-history"></div>
+    </section>
+  </div>
+</section>
+        <section class="coach-view-panel" data-view-panel="stats" hidden><header class="coach-page-heading"><div><span class="coach-eyebrow">PLAYER DEVELOPMENT</span><h2>Player statistics</h2><p>Record the achievements that matter for the selected sport.</p></div></header><div class="coach-two-column"><section class="coach-panel-card"><form class="coach-form" id="coach-stats-form"><div class="coach-form-row"><label>Sport<select name="sport" id="stats-sport" required></select></label><label>Player<select name="player" id="stats-player" required></select></label></div><div class="coach-form-row"><label>Statistic<select name="metric" id="stats-metric" required></select></label><label>Value<input name="value" type="number" min="0" step="any" required placeholder="0"></label></div><label>Update note<input name="note" type="text" placeholder="Optional match or meet note"></label><button class="portal-btn primary" type="submit">Save player update</button><p class="coach-feedback" id="stats-feedback" role="status"></p></form></section><section class="coach-panel-card"><header class="coach-panel-heading"><div><span class="coach-eyebrow">RECENT RESULTS</span><h3>Player record updates</h3></div></header><div id="stats-history"></div></section></div></section>
+        <section class="coach-view-panel" data-view-panel="announcements" hidden><header class="coach-page-heading"><div><span class="coach-eyebrow">KEEP EVERYONE INFORMED</span><h2>Announcements</h2><p>Send a clear update to one squad or the whole school sports community.</p></div></header><div class="coach-two-column"><section class="coach-panel-card"><form class="coach-form" id="coach-announcement-form"><div class="coach-form-row"><label>Audience<select name="audience" id="announcement-audience"><option value="all">All sports</option></select></label><label>Publish date<input name="date" type="date" required></label></div><label>Headline<input name="title" type="text" maxlength="100" required placeholder="e.g. Training time changed"></label><label>Message<textarea name="body" rows="5" required placeholder="Write the update students and families need to know"></textarea></label><button class="portal-btn primary" type="submit">Publish announcement</button><p class="coach-feedback" id="announcement-feedback" role="status"></p></form></section><section class="coach-panel-card"><header class="coach-panel-heading"><div><span class="coach-eyebrow">PUBLISHED</span><h3>Recent announcements</h3></div></header><div id="announcement-history"></div></section></div></section>
+        <section class="coach-view-panel" data-view-panel="sessions" hidden><header class="coach-page-heading"><div><span class="coach-eyebrow">TRAINING DIARY</span><h2>Sessions</h2><p>Plan a session and keep its focus and notes in the team record.</p></div></header><div class="coach-two-column"><section class="coach-panel-card"><form class="coach-form" id="coach-session-form"><div class="coach-form-row"><label>Sport<select name="sport" id="session-sport" required></select></label><label>Date<input name="date" type="date" required></label></div><div class="coach-form-row"><label>Start time<input name="time" type="time"></label><label>Session focus<input name="focus" type="text" required placeholder="e.g. Passing and movement"></label></div><label>Coach notes<textarea name="notes" rows="4" placeholder="Equipment, preparation or key reminders"></textarea></label><button class="portal-btn primary" type="submit">Save session</button><p class="coach-feedback" id="session-feedback" role="status"></p></form></section><section class="coach-panel-card"><header class="coach-panel-heading"><div><span class="coach-eyebrow">ON THE CALENDAR</span><h3>Upcoming and recent sessions</h3></div></header><div id="coach-session-list"></div></section></div></section>
+        <section class="coach-view-panel" data-view-panel="roster" hidden>
+          <header class="coach-page-heading"><div><span class="coach-eyebrow">PUBLIC SPORTS PAGES</span><h2>Roster and top stat cards</h2><p>Edit player names, numbers and positions, then update the three summary cards shown on each sport page.</p></div></header>
+          <section class="coach-panel-card coach-managed-students"><header class="coach-panel-heading"><div><span class="coach-eyebrow">STUDENT DIRECTORY</span><h3>Registered students</h3></div><span id="coach-student-count">0 students</span></header><p class="coach-editor-help">Update a student’s name, number, position, grade or house, nickname, and coach notes. Approved players also update the public sport roster.</p><div class="coach-managed-student-list" id="registered-student-list"></div><p class="coach-feedback" id="student-edit-feedback" role="status" aria-live="polite"></p></section>
+          <div class="coach-two-column coach-public-editors">
+            <section class="coach-panel-card">
+              <header class="coach-panel-heading"><div><span class="coach-eyebrow">SQUAD LIST</span><h3>Public player roster</h3></div></header>
+              <label class="coach-editor-sport">Sport<select id="public-roster-sport"></select></label>
+              <div class="coach-player-editor" id="public-player-list"></div>
+              <div class="coach-editor-actions"><button class="portal-btn" id="public-add-player" type="button">+ Add player</button><button class="portal-btn primary" id="public-save-roster" type="button">Save roster</button></div>
+              <p class="coach-feedback" id="public-roster-feedback" role="status" aria-live="polite"></p>
+            </section>
+            <section class="coach-panel-card">
+              <header class="coach-panel-heading"><div><span class="coach-eyebrow">SPORT SUMMARY</span><h3>Top stat cards</h3></div></header>
+              <p class="coach-editor-help">Edit each card’s heading, number and player name. These appear at the top of the public sport page.</p>
+              <div class="coach-public-stat-editor" id="public-stat-list"></div>
+              <div class="coach-editor-actions"><button class="portal-btn primary" id="public-save-stats" type="button">Save top stat cards</button></div>
+              <p class="coach-feedback" id="public-stats-feedback" role="status" aria-live="polite"></p>
+            </section>
+          </div>
+        </section>      </div>
+    </main>
+
+    <footer class="page-footer">
+      <span>One school. Every sport.</span>
+      <span>AIA Hub · Coach Portal</span>
+    </footer>
+  </div>
+<link rel="stylesheet" href="site-content.css"><script src="site-content.js" defer></script>
+</body>
+</html>

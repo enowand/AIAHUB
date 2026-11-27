@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Club Hub | AIA Hub</title>
+  
+  <link rel="stylesheet" href="account.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="club.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+  <script src="guard.js" defer></script><script src="portal-common.js" defer></script><script src="club.js" defer></script>
+<link rel="icon" type="image/png" href="assets/aia-logo.png">
+</head>
+<body data-theme="dark" data-require-role="club">
+  <div class="rainbow-stripe" aria-hidden="true"></div>
+  <div class="home-shell">
+    <header class="topbar">
+      <a class="brand" href="club.html" aria-label="AIA Hub Club dashboard"><span class="brand-mark"><img src="assets/aia-logo.png" alt=""></span><span class="brand-name" aria-hidden="true"><b>A</b><b>I</b><b>A</b><i> </i><b>H</b><b>u</b><b>b</b></span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Main navigation"><a class="nav-link blue" href="club.html"><span>Club Hub</span></a><a class="nav-link red" href="home.html"><span>Home</span></a><a class="nav-link orange" href="gallery.html"><span>Gallery</span></a><a class="nav-link teal" href="sports.html"><span>Sports</span></a></nav>
+      <div class="account-actions"><button class="theme-toggle" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2"/></svg></button><a class="login-link" href="club.html">Dashboard</a><button class="club-profile-button" id="club-logout" type="button">Log out</button></div>
+    </header>
+    <main class="page-content portal-main club-workspace">
+      <section class="club-welcome"><div><span class="club-eyebrow">COMMUNITY SPACE</span><h1>Welcome to <span id="club-name-heading">your club</span></h1><p id="club-meta">Build your club page, share events and keep your community up to date.</p></div><a class="club-primary-link" href="gallery.html">Explore the gallery ↗</a></section>
+      <nav class="club-nav" aria-label="Club dashboard sections"><a href="#club-overview">Overview</a><a href="#club-profile">Club profile</a><a href="#club-events">Events</a><a href="#club-updates">Announcements</a></nav>
+      <p class="club-feedback" id="club-sync-note" role="status"></p>
+      <section class="club-metrics" id="club-overview"><article class="club-metric pink"><span>Club updates</span><strong id="club-update-count">0</strong><small>Published to your community</small></article><article class="club-metric green"><span>Upcoming events</span><strong id="club-event-count">0</strong><small>On the club calendar</small></article><article class="club-metric purple"><span>Club profile</span><strong id="club-profile-status">Ready</strong><small>Keep your details current</small></article></section>
+      <div class="club-columns">
+        <section class="club-panel" id="club-profile"><header><span class="club-eyebrow">YOUR IDENTITY</span><h2>Club profile</h2><p>Let students and families know what your club is about.</p></header><form id="club-profile-form" class="club-form"><label>Club name<input name="name" id="club-name" maxlength="80" required placeholder="e.g. Chess Club"></label><label>Club type<select name="category"><option>Student club</option><option>School community</option><option>Arts and culture</option><option>Academic</option><option>Other</option></select></label><label>Short introduction<textarea name="description" rows="4" maxlength="500" placeholder="What does your club do? Who can join?"></textarea></label><label>Contact email<input name="contact" type="email" placeholder="club@school.org"></label><button class="club-button" type="submit">Save club profile</button></form></section>
+        <section class="club-panel" id="club-events"><header><span class="club-eyebrow">WHAT’S NEXT</span><h2>Club events</h2><p>Add a meeting, showcase, convention or activity.</p></header><form id="club-event-form" class="club-form"><label>Event title<input name="title" required maxlength="100" placeholder="Event name"></label><div class="club-form-row"><label>Date<input name="date" type="date" required></label><label>Location<input name="location" maxlength="100" placeholder="Venue"></label></div><label>Details<textarea name="details" rows="3" maxlength="500" placeholder="What should members know?"></textarea></label><button class="club-button green-button" type="submit">Add event</button></form><div class="club-list" id="club-events-list"></div></section>
+      </div>
+      <section class="club-panel club-update-panel" id="club-updates"><header><span class="club-eyebrow">KEEP EVERYONE INFORMED</span><h2>Announcements</h2><p>Share club news and important reminders with your community.</p></header><form id="club-update-form" class="club-form club-update-form"><label>Announcement title<input name="title" required maxlength="100" placeholder="What’s the update?"></label><label>Message<textarea name="body" required rows="3" maxlength="1000" placeholder="Write a clear update for members"></textarea></label><button class="club-button purple-button" type="submit">Publish announcement</button></form><div class="club-list club-update-list" id="club-updates-list"></div></section>
+      <footer class="club-footer"><a href="club-admin-schema.sql" download>Supabase setup file</a><span>AIA Hub · Club Space</span><span>One school. Every community.</span></footer>
+    </main>
+  </div>
+</body>
+</html>

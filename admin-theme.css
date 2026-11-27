@@ -1,0 +1,15 @@
+/* One Admin Hub workspace with room between each section. */
+#admin-dashboard{display:flex!important;flex-direction:column;align-items:stretch;gap:28px;width:min(100%,1480px);margin-inline:auto}
+#admin-dashboard>*{width:100%;min-width:0;margin-block:0}
+.admin-content-launcher{display:none!important}
+body[data-theme="dark"]{color-scheme:dark}
+body[data-theme="dark"] #admin-dashboard{color:#f5f3fb}
+body[data-theme="dark"] #admin-dashboard h1,body[data-theme="dark"] #admin-dashboard h2,body[data-theme="dark"] #admin-dashboard h3,body[data-theme="dark"] #admin-dashboard h4,body[data-theme="dark"] #admin-dashboard strong,body[data-theme="dark"] #admin-dashboard label{color:#f5f3fb}
+body[data-theme="dark"] #admin-dashboard p,body[data-theme="dark"] #admin-dashboard small,body[data-theme="dark"] #admin-dashboard .admin-muted{color:#c2bfd1}
+body[data-theme="dark"] #admin-dashboard :has(#admin-requests-list),body[data-theme="dark"] #admin-dashboard :has(#admin-roles-list),body[data-theme="dark"] #admin-dashboard :has(#admin-registrations-list){border-color:#403b51;background-color:#1d1c28}
+body[data-theme="light"]{color-scheme:light}
+body[data-theme="light"] #admin-dashboard{color:#191923}
+body[data-theme="light"] #admin-dashboard h1,body[data-theme="light"] #admin-dashboard h2,body[data-theme="light"] #admin-dashboard h3,body[data-theme="light"] #admin-dashboard h4,body[data-theme="light"] #admin-dashboard strong,body[data-theme="light"] #admin-dashboard label{color:#191923}
+body[data-theme="light"] #admin-dashboard :has(#admin-requests-list){border-color:#ff65aa70;background:linear-gradient(145deg,#fff1f7,#fff)}
+body[data-theme="light"] #admin-dashboard :has(#admin-roles-list){border-color:#8562ff70;background:linear-gradient(145deg,#f0eaff,#fff)}
+body[data-theme="light"] #admin-dashboard :has(#admin-registrations-list){border-color:#00b98570;background:linear-gradient(145deg,#e5faf2,#fff)}

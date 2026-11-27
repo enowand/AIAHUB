@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coach Profile | AIA Hub</title>
+  
+  <link rel="stylesheet" href="account.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="coach.css"><link rel="stylesheet" href="coach-profile.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="guard.js" defer></script><script src="portal-common.js" defer></script><script src="coach-profile.js" defer></script>
+<link rel="icon" type="image/png" href="assets/aia-logo.png">
+</head>
+<body data-theme="dark" data-require-role="coach">
+  <div class="rainbow-stripe" aria-hidden="true"></div><div class="home-shell">
+    <header class="topbar">
+      <a class="brand" href="coach.html" aria-label="AIA Hub coach dashboard"><span class="brand-mark"><img src="assets/aia-logo.png" alt=""></span><span class="brand-name"><b>A</b><b>I</b><b>A</b><i> </i><b>H</b><b>u</b><b>b</b></span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Main navigation"><a class="nav-link blue" href="coach.html"><span>Coach Hub</span></a><a class="nav-link purple" href="coach-profile.html" aria-current="page"><span>My Profile</span></a><a class="nav-link orange" href="sports.html"><span>Sports</span></a><a class="nav-link teal" href="gallery.html"><span>Gallery</span></a></nav>
+      <div class="account-actions"><button class="theme-toggle" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2"></path></svg></button><a class="login-link" href="coach.html">Dashboard</a></div>
+    </header>
+    <main class="page-content coach-profile-page">
+      <a class="coach-profile-back" href="coach.html">← Back to Coach Hub</a>
+      <section class="coach-profile-heading"><div><span class="coach-eyebrow">YOUR COACH ACCOUNT</span><h1>My profile</h1><p>Set up the details students and your club community see about you.</p></div><span class="coach-profile-status" id="profile-save-state">Your profile</span></section>
+      <p class="coach-profile-feedback" id="profile-feedback" role="status" aria-live="polite"></p>
+      <div class="coach-profile-layout">
+        <section class="coach-profile-card"><form class="coach-profile-form" id="coach-profile-form">
+          <div class="coach-photo-edit"><div class="coach-photo-preview" id="coach-photo-preview"><span id="coach-photo-initials">CO</span></div><label class="coach-photo-button">Change photo<input type="file" name="photo" accept="image/*"></label><small>Choose a clear square photo. It will be resized before saving.</small></div>
+          <div class="coach-profile-form-grid"><label>Full name<input name="fullName" maxlength="100" required placeholder="Your full name"></label><label>Display name<input name="displayName" maxlength="60" placeholder="Name students know you by"></label><label>Coaching title<select name="title"><option>Coach</option><option>Head Coach</option><option>Assistant Coach</option><option>Sports Coordinator</option></select></label><label>Sports you coach<select name="sports" multiple size="5"><option value="football">Football</option><option value="basketball">Basketball</option><option value="netball">Netball</option><option value="volleyball">Volleyball</option><option value="table-tennis">Table Tennis</option><option value="swimming">Swimming</option><option value="chess">Chess</option></select><small>Hold Ctrl (Windows) or Command (Mac) to choose more than one.</small></label><label>Contact email<input name="email" type="email" readonly></label><label>Phone number<input name="phone" type="tel" maxlength="30" placeholder="Optional school contact"></label><label class="coach-profile-bio">Short introduction<textarea name="bio" maxlength="600" rows="5" placeholder="Share your coaching background, approach, or a message for your athletes."></textarea></label></div>
+          <div class="coach-profile-actions"><button class="coach-profile-save" type="submit">Save profile</button><a href="coach.html">Cancel</a></div>
+        </form></section>
+        <aside class="coach-profile-preview-card"><span class="coach-eyebrow">PROFILE PREVIEW</span><div class="coach-preview-avatar" id="preview-avatar"><span id="preview-initials">CO</span></div><h2 id="preview-name">Coach name</h2><p class="coach-preview-title" id="preview-title">Coach</p><div class="coach-preview-sports" id="preview-sports"><span>Your sports will appear here</span></div><p class="coach-preview-bio" id="preview-bio">Add a short introduction to help students and families get to know you.</p><a class="coach-preview-email" id="preview-email" href="#">coach@school.org</a></aside>
+      </div>
+      <footer class="coach-profile-footer"><a href="coach.html">← Return to Coach Hub</a><span>AIA Hub · Coach Profile</span></footer>
+    </main>
+  </div>
+</body>
+</html>

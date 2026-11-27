@@ -1,0 +1,601 @@
+/* Shared styles for student.html, teacher.html, coach.html, and admin.html */
+
+.portal-main {
+  display: grid;
+  gap: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+.portal-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.6rem 1.8rem;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(255, 76, 117, 0.12), rgba(61, 131, 255, 0.12));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body[data-theme="light"] .portal-hero {
+  background: linear-gradient(135deg, rgba(255, 76, 117, 0.08), rgba(61, 131, 255, 0.08));
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+.portal-identity {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.portal-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: linear-gradient(135deg, #ff4c75, #ff8a22 50%, #3d83ff);
+  flex-shrink: 0;
+}
+
+.portal-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(0, 200, 120, 0.16);
+  color: #00d47b;
+  margin-bottom: 0.35rem;
+}
+
+.portal-hero h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  line-height: 1.15;
+}
+
+.portal-subtitle {
+  margin: 0.3rem 0 0;
+  opacity: 0.78;
+  font-size: 0.95rem;
+}
+
+.portal-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.portal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+body[data-theme="light"] .portal-btn {
+  border-color: rgba(15, 23, 42, 0.14);
+  background: rgba(15, 23, 42, 0.05);
+}
+
+.portal-btn:hover {
+  transform: translateY(-1px);
+}
+
+.portal-btn.primary {
+  border: none;
+  color: #fff;
+  background: linear-gradient(135deg, #ff4c75, #ff8a22);
+}
+
+/* Dashboard Quick-Jump Strip */
+.dashboard-jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.jump-chip {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+body[data-theme="light"] .jump-chip {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+.jump-chip:hover {
+  border-color: #00bde9;
+  transform: translateY(-1px);
+}
+
+/* KPI summary strip */
+.portal-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+}
+
+.portal-kpi {
+  padding: 1.15rem 1.25rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body[data-theme="light"] .portal-kpi {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.portal-kpi span {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+}
+
+.portal-kpi strong {
+  display: block;
+  font-size: 1.75rem;
+  margin: 0.25rem 0;
+}
+
+.portal-kpi small {
+  font-size: 0.82rem;
+  opacity: 0.75;
+}
+
+/* Main two-column dashboard layout */
+.portal-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1.4rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .portal-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.portal-stack {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.portal-card {
+  padding: 1.45rem 1.55rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+body[data-theme="light"] .portal-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.09);
+}
+
+.portal-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.portal-card-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.portal-card-head span,
+.portal-card-head a {
+  font-size: 0.82rem;
+  opacity: 0.78;
+  text-decoration: none;
+}
+
+/* Registered sports list */
+.sport-reg-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.sport-reg-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+body[data-theme="light"] .sport-reg-item {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.sport-reg-item strong {
+  display: block;
+  font-size: 0.98rem;
+}
+
+.sport-reg-item small {
+  opacity: 0.72;
+  font-size: 0.82rem;
+}
+
+.status-pill {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+.status-pill.pending {
+  background: rgba(255, 213, 46, 0.16);
+  color: #ffd52e;
+}
+
+body[data-theme="light"] .status-pill.pending {
+  color: #9a6700;
+}
+
+.status-pill.approved {
+  background: rgba(0, 200, 120, 0.16);
+  color: #00d47b;
+}
+
+.status-pill.rejected {
+  background: rgba(255, 76, 117, 0.16);
+  color: #ff4c75;
+}
+
+/* Rich Sport Category Cards inside Dashboard */
+.category-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.8rem;
+  margin-top: 0.9rem;
+}
+
+.dash-sport-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.95rem 1rem;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+body[data-theme="light"] .dash-sport-card {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+.dash-sport-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dash-sport-card strong {
+  font-size: 0.98rem;
+}
+
+.dash-sport-card p {
+  margin: 0.25rem 0 0;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.dash-sport-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.dash-sport-actions a,
+.dash-sport-actions button {
+  flex: 1;
+  text-align: center;
+  padding: 0.45rem 0.6rem;
+  border-radius: 9px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dash-sport-view {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: inherit;
+  background: transparent;
+}
+
+body[data-theme="light"] .dash-sport-view {
+  border-color: rgba(15, 23, 42, 0.15);
+}
+
+.dash-sport-join {
+  border: none;
+  color: #fff;
+  background: linear-gradient(135deg, #ff4c75, #ff8a22);
+}
+
+.dash-sport-join:disabled {
+  opacity: 0.65;
+  cursor: default;
+  background: rgba(0, 200, 120, 0.2);
+  color: #00d47b;
+}
+
+/* Events & Fixtures List inside Dashboard */
+.dashboard-events-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.dash-event-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+body[data-theme="light"] .dash-event-item {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.dash-event-date {
+  min-width: 56px;
+  text-align: center;
+  padding: 0.4rem 0.5rem;
+  border-radius: 10px;
+  background: rgba(255, 76, 117, 0.14);
+  color: #ff4c75;
+  font-weight: 800;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.dash-event-info {
+  flex: 1;
+}
+
+.dash-event-info strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.dash-event-info small {
+  opacity: 0.74;
+  font-size: 0.82rem;
+}
+
+/* Announcements feed inside Dashboard */
+.notice-feed {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.notice-card {
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 3px solid #ff8a22;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+body[data-theme="light"] .notice-card {
+  background: #f8fafc;
+  border-top-color: rgba(15, 23, 42, 0.08);
+  border-right-color: rgba(15, 23, 42, 0.08);
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+.notice-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.notice-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(61, 131, 255, 0.16);
+  color: #5ea0ff;
+}
+
+.notice-card time {
+  font-size: 0.78rem;
+  opacity: 0.68;
+}
+
+.notice-card strong {
+  display: block;
+  font-size: 0.95rem;
+  margin-bottom: 0.2rem;
+}
+
+.notice-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.82;
+  line-height: 1.45;
+}
+
+/* Personal stats & attendance bars */
+.metric-bars {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.metric-row-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  margin-bottom: 0.3rem;
+}
+
+.metric-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+body[data-theme="light"] .metric-track {
+  background: rgba(15, 23, 42, 0.1);
+}
+
+.metric-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #00bde9, #00d47b);
+}
+
+/* Exercise routine & biometrics box */
+.exercise-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+@media (max-width: 540px) {
+  .exercise-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.routine-box {
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  border-radius: 15px;
+  background: linear-gradient(135deg, rgba(0, 189, 233, 0.1), rgba(0, 212, 123, 0.1));
+  border: 1px solid rgba(0, 212, 123, 0.24);
+}
+
+.routine-box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.routine-box-head h3 {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.routine-list {
+  margin: 0.5rem 0 0.85rem;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+}
+
+.routine-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Profile customization form */
+.portal-form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.portal-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.portal-form input,
+.portal-form select,
+.portal-form textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font: inherit;
+}
+
+body[data-theme="light"] .portal-form input,
+body[data-theme="light"] .portal-form select,
+body[data-theme="light"] .portal-form textarea {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.15);
+}
+
+.form-feedback {
+  font-size: 0.85rem;
+  min-height: 1.2em;
+  margin: 0;
+}
+
+.form-feedback.ok {
+  color: #00d47b;
+}
+
+.form-feedback.err {
+  color: #ff4c75;
+}

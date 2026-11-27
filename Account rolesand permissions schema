@@ -1,0 +1,228 @@
+-- AiA_Hub account roles and approval flow.
+-- Run this once in the Supabase SQL Editor for the project.
+-- Roles are server-controlled. Never accept an admin/coach/club role directly from signup metadata.
+
+create extension if not exists pgcrypto;
+
+create type public.aia_role as enum ('member', 'club', 'coach', 'admin');
+create type public.aia_request_role as enum ('club', 'coach');
+create type public.aia_request_status as enum ('pending', 'approved', 'rejected');
+
+create table public.clubs (
+  id uuid primary key default gen_random_uuid(),
+  name text not null unique,
+  created_at timestamptz not null default now()
+);
+
+create table public.profiles (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  full_name text not null default '',
+  created_at timestamptz not null default now()
+);
+
+create table public.user_roles (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  role public.aia_role not null default 'member',
+  club_id uuid references public.clubs(id) on delete restrict,
+  created_at timestamptz not null default now(),
+  constraint club_role_has_club check (
+    (role = 'club' and club_id is not null) or
+    (role <> 'club' and club_id is null)
+  )
+);
+
+create unique index one_club_login_per_club on public.user_roles(club_id) where role = 'club';
+
+create table public.access_requests (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  requested_role public.aia_request_role not null,
+  full_name text not null,
+  school_email text,
+  club_name text,
+  status public.aia_request_status not null default 'pending',
+  reviewed_by uuid references auth.users(id) on delete set null,
+  reviewed_at timestamptz,
+  created_at timestamptz not null default now(),
+  unique (user_id, requested_role),
+  constraint club_request_needs_name check (
+    requested_role <> 'club' or nullif(trim(club_name), '') is not null
+  )
+);
+
+create index access_requests_status_created_idx
+  on public.access_requests(status, created_at desc);
+
+-- Every new sign-up receives only the low-privilege member role.
+create or replace function public.handle_new_aia_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  insert into public.profiles(user_id, full_name)
+  values (new.id, coalesce(new.raw_user_meta_data ->> 'full_name', ''))
+  on conflict (user_id) do nothing;
+
+  insert into public.user_roles(user_id, role)
+  values (new.id, 'member')
+  on conflict (user_id) do nothing;
+
+  return new;
+end;
+$$;
+
+drop trigger if exists on_aia_user_created on auth.users;
+create trigger on_aia_user_created
+after insert on auth.users
+for each row execute procedure public.handle_new_aia_user();
+
+-- SECURITY DEFINER avoids recursive RLS reads when policies check admin status.
+create or replace function public.is_aia_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from public.user_roles
+    where user_id = (select auth.uid()) and role = 'admin'
+  );
+$$;
+
+revoke all on function public.is_aia_admin() from public, anon;
+grant execute on function public.is_aia_admin() to authenticated;
+
+-- Admin-only approval. Club account requests create a distinct club identity.
+create or replace function public.approve_aia_access_request(request_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  req public.access_requests%rowtype;
+  target_club_id uuid;
+begin
+  if not public.is_aia_admin() then
+    raise exception 'Only an AiA_Hub admin can approve account requests';
+  end if;
+
+  select * into req
+  from public.access_requests
+  where id = request_id and status = 'pending'
+  for update;
+
+  if not found then
+    raise exception 'Pending access request not found';
+  end if;
+
+  if req.requested_role = 'club' then
+    insert into public.clubs(name)
+    values (trim(req.club_name))
+    on conflict (name) do nothing;
+
+    select id into target_club_id
+    from public.clubs
+    where name = trim(req.club_name);
+
+    if exists (
+      select 1 from public.user_roles
+      where club_id = target_club_id and role = 'club' and user_id <> req.user_id
+    ) then
+      raise exception 'A club login already exists for this club';
+    end if;
+
+    update public.user_roles
+    set role = 'club', club_id = target_club_id
+    where user_id = req.user_id;
+  else
+    update public.user_roles
+    set role = 'coach', club_id = null
+    where user_id = req.user_id;
+  end if;
+
+  update public.access_requests
+  set status = 'approved', reviewed_by = auth.uid(), reviewed_at = now()
+  where id = request_id;
+end;
+$$;
+
+create or replace function public.reject_aia_access_request(request_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if not public.is_aia_admin() then
+    raise exception 'Only an AiA_Hub admin can reject account requests';
+  end if;
+
+  update public.access_requests
+  set status = 'rejected', reviewed_by = auth.uid(), reviewed_at = now()
+  where id = request_id and status = 'pending';
+
+  if not found then
+    raise exception 'Pending access request not found';
+  end if;
+end;
+$$;
+
+revoke all on function public.approve_aia_access_request(uuid) from public, anon;
+revoke all on function public.reject_aia_access_request(uuid) from public, anon;
+grant execute on function public.approve_aia_access_request(uuid) to authenticated;
+grant execute on function public.reject_aia_access_request(uuid) to authenticated;
+
+alter table public.clubs enable row level security;
+alter table public.profiles enable row level security;
+alter table public.user_roles enable row level security;
+alter table public.access_requests enable row level security;
+
+-- Explicit grants: policies do not replace table privileges.
+revoke all on public.clubs, public.profiles, public.user_roles, public.access_requests
+  from anon, authenticated;
+
+grant select on public.clubs to anon, authenticated;
+grant select on public.profiles, public.user_roles, public.access_requests to authenticated;
+grant update (full_name) on public.profiles to authenticated;
+grant insert (user_id, requested_role, full_name, school_email, club_name)
+  on public.access_requests to authenticated;
+
+create policy "Anyone can view clubs"
+  on public.clubs for select to anon, authenticated using (true);
+create policy "Admins manage clubs"
+  on public.clubs for all to authenticated
+  using (public.is_aia_admin()) with check (public.is_aia_admin());
+
+create policy "Users read own profile or admins read all"
+  on public.profiles for select to authenticated
+  using (user_id = (select auth.uid()) or public.is_aia_admin());
+create policy "Users update own profile"
+  on public.profiles for update to authenticated
+  using (user_id = (select auth.uid()))
+  with check (user_id = (select auth.uid()));
+
+create policy "Users read own role or admins read all"
+  on public.user_roles for select to authenticated
+  using (user_id = (select auth.uid()) or public.is_aia_admin());
+create policy "Admins manage roles"
+  on public.user_roles for all to authenticated
+  using (public.is_aia_admin()) with check (public.is_aia_admin());
+
+create policy "Users read own request or admins read all"
+  on public.access_requests for select to authenticated
+  using (user_id = (select auth.uid()) or public.is_aia_admin());
+create policy "Users submit their own pending coach or club request"
+  on public.access_requests for insert to authenticated
+  with check (
+    user_id = (select auth.uid())
+    and requested_role in ('club', 'coach')
+    and status = 'pending'
+  );
+
+-- After the five programmers have signed up, an existing trusted project owner
+-- assigns their admin role in the Supabase SQL Editor. Do not add an admin option
+-- to the public sign-up form or put a service-role key in browser code.

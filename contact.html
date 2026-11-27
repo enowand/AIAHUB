@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10141b">
+  <meta name="description" content="Contact AIA Hub about school sports, teams, training, fixtures, events, or website support.">
+  <title>Contact | AIA Hub</title>
+  
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="contact.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="guard.js" defer></script>
+  <script src="portal-common.js" defer></script>
+<link rel="icon" type="image/png" href="assets/aia-logo.png">
+</head>
+<body data-theme="dark">
+  <div class="rainbow-stripe" aria-hidden="true"></div>
+  <div class="home-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="AIA Hub cover page">
+        <span class="brand-mark"><img src="assets/aia-logo.png" alt=""></span>
+        <span class="brand-name" aria-hidden="true"><b>A</b><b>I</b><b>A</b><i> </i><b>H</b><b>u</b><b>b</b></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link red" href="home.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg><span>Home</span></a>
+        <a class="nav-link orange" href="sports.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 4 3.5 3 4.5-1M21 11l-4 2-1 5m-12-7 4 1 2 5"/></svg><span>Sports</span></a>
+        <a class="nav-link yellow" href="gallery.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m5 18 5-5 4 4 3-3 4 4"/></svg><span>Gallery</span></a>
+        <a class="nav-link teal" href="exercise.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11m11-11v11M3 9v6m18-6v6M6.5 12h11"/></svg><span>Exercise</span></a>
+        <a class="nav-link blue" href="about.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>About</span></a>
+        <a class="nav-link pink" href="contact.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Contact</span></a>
+      </nav>
+      <div class="account-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2"/></svg></button>
+        <a class="login-link" href="login.html">Log in</a>
+        <a class="signup-link" href="signup.html">Sign up</a>
+      </div>
+    </header>
+
+    <main class="page-content contact-page">
+      <section class="contact-hero" aria-labelledby="contact-title">
+        <div>
+          <p class="eyebrow">ASIFIWE SPORTS HUB</p>
+          <h1 id="contact-title">Contact AIA Hub</h1>
+          <p>Questions about a team, training, fixtures, an event, or the Hub? Choose the enquiry that fits, or contact the Academy below.</p>
+        </div>
+        <div class="contact-hero-mark" aria-hidden="true"><span>SPORTS</span><strong>We’re here<br>to help.</strong></div>
+      </section>
+
+      <div class="contact-layout">
+        <section class="enquiry-section" aria-labelledby="enquiries-title">
+          <div class="section-heading contact-section-heading"><div><p class="eyebrow">FIND THE RIGHT ROUTE</p><h2 id="enquiries-title">Specific enquiries</h2></div></div>
+          <p class="enquiry-intro">For team and schedule questions, include the sport or team so your enquiry is clear.</p>
+          <div class="enquiry-list">
+            <article class="enquiry-item enquiry-teams">
+              <span class="enquiry-number">01</span><div><h3>Teams &amp; Play</h3><p>Ask your sports teacher or coach about joining a team and participation.</p></div>
+            </article>
+            <article class="enquiry-item enquiry-training">
+              <span class="enquiry-number">02</span><div><h3>Training &amp; fixtures</h3><p>Check with your coach or sports teacher for practice times, fixtures, and schedule changes.</p></div>
+            </article>
+            <article class="enquiry-item enquiry-events">
+              <span class="enquiry-number">03</span><div><h3>Sports events &amp; results</h3><p>For event or achievement updates, contact the Academy and mention the sport, team, and event.</p></div>
+            </article>
+            <article class="enquiry-item enquiry-site">
+              <span class="enquiry-number">04</span><div><h3>AIA Hub website</h3><p>Report a broken page or link by email. Include the page name and a short description of the problem.</p></div>
+            </article>
+          </div>
+        </section>
+
+        <aside class="school-contact-card" aria-labelledby="school-contact-title">
+          <p class="eyebrow">ASIFIWE INTERNATIONAL ACADEMY</p>
+          <h2 id="school-contact-title">School contacts</h2>
+          <p class="contact-card-intro">Use the Academy’s published contact details for sports enquiries and general support.</p>
+          <div class="contact-detail"><span class="detail-label">EMAIL</span><a href="mailto:info@aiacademy.ac.ug?subject=AIA%20Hub%20sports%20enquiry">info@aiacademy.ac.ug</a></div>
+          <div class="contact-detail"><span class="detail-label">PHONE</span><a href="tel:+256200925752">+256 200 925 752</a><a href="tel:+256392175236">+256 392 175 236</a></div>
+          <div class="contact-detail"><span class="detail-label">CAMPUS</span><address>Ruth Gardens, Bukoto-Kisaasi Road</address></div>
+          <div class="contact-detail"><span class="detail-label">OFFICE HOURS</span><p>Mon–Fri: 8:00 AM–5:00 PM<br>Saturday–Sunday: Closed</p></div>
+        </aside>
+      </div>
+
+      <section class="contact-note" aria-label="Sports enquiry tip"><span aria-hidden="true">✳</span><p>For the quickest help with a team or training question, start with your sports teacher or coach.</p></section>
+    </main>
+
+    <footer class="page-footer"><span>One school. Every sport.</span><span>AIA Hub</span><a href="mailto:info@aiacademy.ac.ug">Email the Academy</a></footer>
+  </div>
+</body>
+</html>

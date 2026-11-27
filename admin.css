@@ -1,0 +1,277 @@
+.admin-main {
+  display: grid;
+  gap: 1.4rem;
+  padding-bottom: 3rem;
+}
+
+.admin-hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: rgba(255, 76, 117, 0.12);
+  border: 1px solid rgba(255, 76, 117, 0.28);
+}
+
+.admin-identity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.admin-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: #fff;
+  background: #ff4c75;
+}
+
+.admin-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 76, 117, 0.2);
+  color: #ff809c;
+}
+
+.admin-hero h1 {
+  margin: 0.25rem 0 0;
+  font-size: 1.65rem;
+}
+
+.admin-hero p {
+  margin: 0.2rem 0 0;
+  opacity: 0.78;
+}
+
+.admin-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.admin-kpi {
+  padding: 1.1rem 1.25rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+body[data-theme="light"] .admin-kpi {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.09);
+}
+
+.admin-kpi span {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.admin-kpi strong {
+  display: block;
+  font-size: 1.6rem;
+  margin-top: 0.25rem;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 1.3rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-stack {
+  display: grid;
+  gap: 1.3rem;
+}
+
+.admin-card {
+  padding: 1.4rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+body[data-theme="light"] .admin-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.09);
+}
+
+.admin-card h2 {
+  margin: 0 0 0.9rem;
+  font-size: 1.12rem;
+}
+
+.admin-list {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.admin-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+body[data-theme="light"] .admin-row {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.portal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.8rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  cursor: pointer;
+}
+
+.portal-btn.primary {
+  border: none;
+  background: #ff4c75;
+  color: #fff;
+}
+
+.status-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 213, 46, 0.16);
+  color: #ffd52e;
+}
+
+.status-pill.approved {
+  background: rgba(0, 212, 123, 0.16);
+  color: #00d47b;
+}
+
+.status-pill.rejected {
+  background: rgba(255, 76, 117, 0.16);
+  color: #ff4c75;
+}
+
+.form-feedback {
+  min-height: 1.2em;
+  font-size: 0.84rem;
+  margin: 0 0 0.5rem;
+  color: #00d47b;
+}
+.admin-content-launcher{display:grid;grid-template-columns:1.1fr 1fr 1fr;align-items:stretch;gap:13px;margin:0 0 22px;padding:18px;border:1px solid #7857ff55;border-radius:18px;background:linear-gradient(120deg,#211c35,#181b25)}
+.admin-content-launcher>div{align-self:center;padding:4px 8px}.admin-content-launcher>div>span{color:#ff3297;font-size:10px;font-weight:850;letter-spacing:.16em}.admin-content-launcher h2{margin:7px 0 4px;color:#fff;font-size:20px}.admin-content-launcher p{margin:0;color:#abb3c5;font-size:12px;line-height:1.5}.admin-content-launcher>a{display:grid;grid-template-columns:1fr auto;align-content:center;gap:5px;padding:17px;border:1px solid #ffffff20;border-radius:14px;color:#fff;text-decoration:none;font-weight:800}.admin-content-launcher>a b{grid-column:2;grid-row:1/3;color:#fff}.admin-content-launcher>a small{grid-column:1;color:#eff0f6;font-size:11px;font-weight:500}.admin-launch-media{background:linear-gradient(135deg,#b93c76,#762eff)}.admin-launch-notices{background:linear-gradient(135deg,#00895d,#08a6b5)}
+body[data-theme="light"] .admin-content-launcher{border-color:#7857ff6b;background:linear-gradient(120deg,#e5dcff,#fff0f7)}body[data-theme="light"] .admin-content-launcher h2{color:#191a26}body[data-theme="light"] .admin-content-launcher p{color:#525b70}
+@media(max-width:800px){.admin-content-launcher{grid-template-columns:1fr 1fr}.admin-content-launcher>div{grid-column:1/-1}}@media(max-width:500px){.admin-content-launcher{grid-template-columns:1fr}.admin-content-launcher>div{grid-column:auto}}
+/* Admin page contrast and coordinated AiA color system. */
+body[data-theme="dark"] #admin-dashboard {
+  color: #f5f4fb;
+}
+body[data-theme="dark"] #admin-dashboard h1,
+body[data-theme="dark"] #admin-dashboard h2,
+body[data-theme="dark"] #admin-dashboard h3,
+body[data-theme="dark"] #admin-dashboard h4,
+body[data-theme="dark"] #admin-dashboard strong,
+body[data-theme="dark"] #admin-dashboard label {
+  color: #f5f4fb;
+}
+body[data-theme="dark"] #admin-dashboard p,
+body[data-theme="dark"] #admin-dashboard small,
+body[data-theme="dark"] #admin-dashboard .admin-muted {
+  color: #c1bfd0;
+}
+body[data-theme="dark"] .admin-content-launcher {
+  border-color: #7857ff70;
+  background: linear-gradient(120deg, #262039, #1d202c);
+}
+body[data-theme="dark"] .admin-content-launcher > div > span { color: #ff5aa9; }
+body[data-theme="dark"] .admin-content-launcher > div p { color: #d2cfe0; }
+body[data-theme="dark"] .admin-launch-media { background: linear-gradient(135deg, #9d3b79, #6440c6); }
+body[data-theme="dark"] .admin-launch-notices { background: linear-gradient(135deg, #087d62, #147d91); }
+body[data-theme="light"] #admin-dashboard { color: #191923; }
+body[data-theme="light"] #admin-dashboard h1,
+body[data-theme="light"] #admin-dashboard h2,
+body[data-theme="light"] #admin-dashboard h3,
+body[data-theme="light"] #admin-dashboard h4,
+body[data-theme="light"] #admin-dashboard strong,
+body[data-theme="light"] #admin-dashboard label { color: #191923; }
+/* Admin Hub: keep the access queue, and use the dashboard width for its related panels. */
+#admin-dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr);
+  align-items: start;
+  gap: 18px;
+}
+#admin-dashboard > * { grid-column: 1 / -1; min-width: 0; }
+#admin-dashboard > :has(#admin-requests-list) { grid-column: 1; }
+#admin-dashboard > :has(#admin-roles-list) { grid-column: 2; }
+#admin-dashboard > :has(#admin-registrations-list) { grid-column: 1 / -1; }
+#admin-dashboard :has(> #admin-requests-list),
+#admin-dashboard :has(> #admin-roles-list),
+#admin-dashboard :has(> #admin-registrations-list) {
+  min-width: 0;
+}
+body[data-theme="dark"] #admin-dashboard :has(#admin-requests-list),
+body[data-theme="dark"] #admin-dashboard :has(#admin-roles-list),
+body[data-theme="dark"] #admin-dashboard :has(#admin-registrations-list) {
+  color: #f4f2fa;
+  border-color: #40384f;
+  background-color: #1b1b26;
+}
+body[data-theme="dark"] #admin-dashboard :has(#admin-requests-list) h2,
+body[data-theme="dark"] #admin-dashboard :has(#admin-roles-list) h2,
+body[data-theme="dark"] #admin-dashboard :has(#admin-registrations-list) h2 {
+  color: #f4f2fa;
+}
+body[data-theme="dark"] #admin-dashboard :has(#admin-requests-list) p,
+body[data-theme="dark"] #admin-dashboard :has(#admin-roles-list) p,
+body[data-theme="dark"] #admin-dashboard :has(#admin-registrations-list) p {
+  color: #c3bfd0;
+}
+body[data-theme="light"] #admin-dashboard :has(#admin-requests-list) {
+  border-color: #ff69ad66;
+  background: linear-gradient(145deg, #fff1f7, #ffffff);
+}
+body[data-theme="light"] #admin-dashboard :has(#admin-roles-list) {
+  border-color: #8a68ff66;
+  background: linear-gradient(145deg, #f1ecff, #ffffff);
+}
+body[data-theme="light"] #admin-dashboard :has(#admin-registrations-list) {
+  border-color: #00bd8a66;
+  background: linear-gradient(145deg, #e6fbf3, #ffffff);
+}
+@media (max-width: 850px) {
+  #admin-dashboard { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  #admin-dashboard > :has(#admin-requests-list),
+  #admin-dashboard > :has(#admin-roles-list),
+  #admin-dashboard > :has(#admin-registrations-list) { grid-column: 1 / -1; }
+}

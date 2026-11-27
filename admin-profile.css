@@ -1,0 +1,79 @@
+.admin-profile-page{--ap-ink:#f6f4fb;--ap-muted:#c1bfd0;--ap-line:#3b394b;padding-top:26px;padding-bottom:56px;color:var(--ap-ink)}.admin-profile-back{color:#bd9cff;font-size:13px;font-weight:750;text-decoration:none}.admin-profile-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:17px 3px 18px}.admin-profile-heading h1{margin:0;font-size:clamp(32px,4vw,48px);letter-spacing:-.05em}.admin-profile-heading p{margin:7px 0 0;color:var(--ap-muted)}.admin-profile-eyebrow{display:block;margin-bottom:7px;color:#ff55a7;font-size:10px;font-weight:850;letter-spacing:.16em}.admin-profile-save-state{padding:8px 12px;border:1px solid #7857ff66;border-radius:999px;color:#d4c4ff;background:#7857ff20;font-size:11px;font-weight:750}.admin-profile-feedback{min-height:20px;margin:0 3px 12px;color:#42d4a2;font-size:12px}.admin-profile-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.7fr);align-items:start;gap:20px}.admin-profile-card,.admin-profile-preview{min-width:0;padding:24px;border:1px solid var(--ap-line);border-radius:19px;background:linear-gradient(145deg,#211f2d,#1a1b25);box-shadow:0 14px 30px #0002}.admin-profile-form{display:grid;gap:21px}.admin-photo-row{display:grid;grid-template-columns:80px auto;align-items:center;justify-items:start;gap:7px 15px;padding-bottom:18px;border-bottom:1px solid var(--ap-line)}.admin-photo-preview,.admin-preview-avatar{display:grid;place-items:center;overflow:hidden;border:2px solid #9b7cff;border-radius:50%;color:#fff;background:linear-gradient(135deg,#7857ff,#e641a4);font-size:22px;font-weight:850}.admin-photo-preview{grid-row:span 2;width:76px;height:76px}.admin-photo-preview img,.admin-preview-avatar img{width:100%;height:100%;object-fit:cover}.admin-photo-button{display:inline-flex;min-height:34px;align-items:center;padding:0 13px;border:1px solid #8d70ff80;border-radius:999px;color:#e1d8ff;background:#7857ff26;font-size:11px;font-weight:800;cursor:pointer}.admin-photo-button input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.admin-photo-row small{color:var(--ap-muted);font-size:10px}.admin-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.admin-form-grid label{display:grid;min-width:0;gap:7px;color:#d4d0e1;font-size:11px;font-weight:750}.admin-form-grid input,.admin-form-grid textarea{width:100%;min-width:0;min-height:42px;padding:10px 12px;border:1px solid #444154;border-radius:10px;color:#f7f5fc;background:#14151e;font:500 12px "Segoe UI",Arial,sans-serif}.admin-form-grid textarea{resize:vertical}.admin-form-grid input[readonly]{opacity:.7}.admin-bio-field{grid-column:1/-1}.admin-profile-actions{display:flex;align-items:center;gap:16px}.admin-profile-actions button{min-height:42px;padding:0 18px;border:0;border-radius:999px;color:#17131f;background:linear-gradient(100deg,#bd8cff,#f156a9);font-weight:850;cursor:pointer}.admin-profile-actions a{color:var(--ap-muted);font-size:12px;text-decoration:none}.admin-profile-preview{text-align:center}.admin-profile-preview>.admin-profile-eyebrow{text-align:left}.admin-preview-avatar{width:88px;height:88px;margin:17px auto 12px;font-size:24px}.admin-profile-preview h2{margin:0;color:var(--ap-ink);font-size:21px}.admin-preview-badge{display:inline-flex;margin-top:8px;padding:6px 11px;border:1px solid #ff55a766;border-radius:999px;color:#ffd5e9;background:#ff55a71a;font-size:10px;font-weight:800}.admin-profile-preview p{margin:15px 0;color:var(--ap-muted);font-size:12px;line-height:1.6;white-space:pre-line}.admin-profile-preview>small{color:#9fdbff;font-size:11px}.admin-profile-footer{display:flex;justify-content:space-between;gap:15px;margin-top:25px;padding-top:15px;border-top:1px solid var(--ap-line);color:var(--ap-muted);font-size:11px}.admin-profile-footer a{color:#bd9cff;text-decoration:none}
+body[data-theme="light"] .admin-profile-page{--ap-ink:#191923;--ap-muted:#5f6170;--ap-line:#e0dce9;color:#191923}body[data-theme="light"] .admin-profile-card,body[data-theme="light"] .admin-profile-preview{border-color:#e0dce9;background:linear-gradient(145deg,#fff,#fbf8ff);box-shadow:0 12px 26px #392a6510}body[data-theme="light"] .admin-form-grid label{color:#373446}body[data-theme="light"] .admin-form-grid input,body[data-theme="light"] .admin-form-grid textarea{border-color:#d9d4e5;color:#191923;background:#fff}body[data-theme="light"] .admin-profile-preview h2{color:#191923}body[data-theme="light"] .admin-preview-badge{color:#8b285a;background:#ffe5f1}
+@media(max-width:800px){.admin-profile-layout{grid-template-columns:1fr}.admin-profile-preview{grid-row:1}.admin-form-grid{gap:12px}}@media(max-width:560px){.admin-profile-card,.admin-profile-preview{padding:17px}.admin-form-grid{grid-template-columns:1fr}.admin-bio-field{grid-column:auto}.admin-profile-heading{align-items:flex-start;flex-direction:column}.admin-profile-footer{flex-direction:column}}
+
+
+/* Lighter type and more measured spacing across the admin profile. */
+.admin-profile-page { padding-top: 20px; }
+.admin-profile-back,
+.admin-profile-save-state,
+.admin-photo-button,
+.admin-profile-actions button,
+.admin-preview-badge { font-weight: 550; }
+.admin-profile-heading { padding: 12px 3px 16px; }
+.admin-profile-heading h1 { font-size: clamp(30px, 3.6vw, 42px); font-weight: 600; letter-spacing: -0.035em; }
+.admin-profile-heading p { font-size: 13px; font-weight: 400; }
+.admin-profile-eyebrow { font-weight: 600; letter-spacing: 0.13em; }
+.admin-profile-card,
+.admin-profile-preview { padding: 20px; border-radius: 16px; }
+.admin-profile-form { gap: 17px; }
+.admin-photo-preview,
+.admin-preview-avatar { font-weight: 600; }
+.admin-form-grid label { font-weight: 500; }
+.admin-profile-actions button { min-height: 39px; padding-inline: 16px; border-radius: 10px; }
+.admin-profile-preview h2 { font-size: 19px; font-weight: 550; }
+.admin-profile-footer { font-weight: 400; }
+
+/* Use a visible native file picker so profile photo selection is dependable. */
+.admin-photo-row {
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 15px;
+}
+.admin-photo-preview { grid-row: auto; width: 76px; height: 76px; }
+.admin-photo-controls { display: grid; min-width: 0; gap: 7px; }
+.admin-photo-label { color: var(--ap-muted); font-size: 11px; font-weight: 500; }
+.admin-photo-controls input[type="file"] {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  min-width: 0;
+  min-height: 42px;
+  padding: 5px;
+  border: 1px solid var(--ap-line);
+  border-radius: 10px;
+  color: var(--ap-ink);
+  background: #14151e;
+  font: 500 11px "Segoe UI", Arial, sans-serif;
+  cursor: pointer;
+}
+.admin-photo-controls input[type="file"]::file-selector-button {
+  min-height: 30px;
+  margin-right: 9px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  color: #f6f4fb;
+  background: #634cb3;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.admin-photo-controls input[type="file"]:focus-visible {
+  outline: 2px solid #bd9cff;
+  outline-offset: 2px;
+}
+.admin-photo-controls small { color: var(--ap-muted); font-size: 10px; line-height: 1.45; }
+body[data-theme="light"] .admin-photo-controls input[type="file"] {
+  border-color: #d9d4e5;
+  color: #25232e;
+  background: #fff;
+}
+body[data-theme="light"] .admin-photo-controls input[type="file"]::file-selector-button {
+  color: #fff;
+  background: #7155bd;
+}
+@media (max-width: 560px) {
+  .admin-photo-row { grid-template-columns: 1fr; }
+}

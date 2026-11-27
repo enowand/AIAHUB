@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0d12">
+  <title>Photo | AIA Hub</title>
+  
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="photo-viewer.css">
+  <script src="portal-common.js" defer></script>
+  <script src="photo-viewer.js" defer></script>
+<link rel="icon" type="image/png" href="assets/aia-logo.png">
+</head>
+<body class="photo-viewer-page" data-theme="dark">
+  <div class="photo-page-stripe" aria-hidden="true"></div>
+  <header class="photo-page-header">
+    <a class="photo-back-link" id="gallery-back-link" href="gallery.html">← Gallery</a>
+    <a class="photo-page-brand" href="index.html" aria-label="AIA Hub home">
+      <img src="assets/aia-logo.png" alt="">
+      <span>AIA Hub</span>
+    </a>
+    <button class="theme-toggle photo-theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42 1.42"/></svg>
+    </button>
+  </header>
+
+  <main class="photo-page-main">
+    <div class="photo-page-meta">
+      <p id="photo-collection-name">Gallery</p>
+      <span id="photo-counter" aria-live="polite"></span>
+    </div>
+    <section class="photo-page-stage" aria-label="Selected gallery photo">
+      <button id="photo-previous" class="photo-page-arrow" type="button" aria-label="Previous photo">←</button>
+      <figure class="photo-page-figure">
+        <img id="photo-page-image" alt="">
+        <figcaption id="photo-page-caption"></figcaption>
+      </figure>
+      <button id="photo-next" class="photo-page-arrow" type="button" aria-label="Next photo">→</button>
+    </section>
+    <nav id="photo-page-thumbnails" class="photo-page-thumbnails" aria-label="Other photos in this collection"></nav>
+    <p id="photo-page-status" class="photo-page-status" role="status" aria-live="polite" hidden></p>
+  </main>
+</body>
+</html>

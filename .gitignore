@@ -1,0 +1,18 @@
+# Local credentials and overrides
+.env
+.env.*
+!.env.example
+*.local
+secrets/
+
+# Tool and OS files
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+
+# Local Git metadata
+.git/

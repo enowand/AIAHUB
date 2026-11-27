@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10141b">
+  <title>Teacher Dashboard | AIA Hub</title>
+  
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="account.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="teacher.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="guard.js" defer></script>
+  <script src="portal-common.js" defer></script>
+  <script src="teacher.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="guard.js" defer></script>
+<link rel="icon" type="image/png" href="assets/aia-logo.png">
+</head>
+<body data-theme="dark" data-require-role="teacher">
+  <div class="rainbow-stripe" aria-hidden="true"></div>
+
+  <div class="home-shell">
+    <header class="topbar">
+      <a class="brand" href="teacher.html" aria-label="AIA Hub teacher dashboard">
+        <span class="brand-mark"><img src="assets/aia-logo.png" alt=""></span>
+        <span class="brand-name" aria-hidden="true">
+          <b>A</b><b>I</b><b>A</b><i> </i><b>H</b><b>u</b><b>b</b>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link blue" href="teacher.html" aria-current="page"><span>Teacher Hub</span></a>
+        <a class="nav-link red" href="home.html"><span>Home</span></a>
+        <a class="nav-link orange" href="sports.html"><span>Sports</span></a>
+        <a class="nav-link teal" href="exercise.html"><span>Exercise</span></a>
+      </nav>
+
+      <div class="account-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2"/></svg>
+        </button>
+        <a class="login-link" href="teacher.html">Dashboard</a>
+        <a class="signup-link" href="login.html" data-aia-logout>Log out</a>
+      </div>
+    </header>
+
+    <main class="page-content portal-main" id="teacher-dashboard">
+      <section class="portal-hero">
+        <div class="portal-identity">
+          <div class="portal-avatar" id="teacher-avatar">TC</div>
+          <div>
+            <span class="portal-role-badge">Faculty &amp; Teacher Portal</span>
+            <h1 id="teacher-display-name">Faculty Member</h1>
+            <p class="portal-subtitle" id="teacher-meta-line">Loading faculty &amp; school sports overview...</p>
+          </div>
+        </div>
+        <div class="portal-quick-actions">
+          <a class="portal-btn primary" href="sports.html">View All Sports</a>
+          <a class="portal-btn" href="#teacher-notes-section">Post Notice</a>
+        </div>
+      </section>
+
+      <section class="portal-kpi-grid">
+        <article class="portal-kpi">
+          <span>Sport Registrations</span>
+          <strong id="teacher-kpi-regs">0</strong>
+          <small>Visible student requests</small>
+        </article>
+        <article class="portal-kpi">
+          <span>School Sports</span>
+          <strong>8</strong>
+          <small>Active programmes</small>
+        </article>
+        <article class="portal-kpi">
+          <span>Posted Notices</span>
+          <strong id="teacher-kpi-notices">0</strong>
+          <small>Faculty desk updates</small>
+        </article>
+      </section>
+
+      <div class="portal-grid">
+        <div class="portal-stack">
+          <section class="portal-card">
+            <div class="portal-card-head">
+              <h2>Student Sport Registrations</h2>
+              <span>School overview</span>
+            </div>
+            <div class="sport-reg-list" id="teacher-registrations-list"></div>
+          </section>
+
+          <section class="portal-card">
+            <div class="portal-card-head">
+              <h2>Faculty Notices &amp; Schedule Notes</h2>
+              <span>Recent updates</span>
+            </div>
+            <div class="notice-feed" id="teacher-notices-list"></div>
+          </section>
+        </div>
+
+        <div class="portal-stack">
+          <section class="portal-card" id="teacher-notes-section">
+            <div class="portal-card-head">
+              <h2>Post School / Match Note</h2>
+              <span>Quick desk entry</span>
+            </div>
+            <form class="portal-form" id="teacher-notice-form">
+              <label>
+                Title
+                <input name="title" type="text" placeholder="e.g. Exam week training schedule" required>
+              </label>
+              <label>
+                Category
+                <select name="tag">
+                  <option value="Academics & Sport">Academics &amp; Sport</option>
+                  <option value="Attendance">Attendance</option>
+                  <option value="Fixtures">Fixtures</option>
+                </select>
+              </label>
+              <label>
+                Message
+                <textarea name="body" rows="3" placeholder="Write notice for students or coaches..." required></textarea>
+              </label>
+              <button class="portal-btn primary" type="submit">Add Notice</button>
+              <p class="form-feedback" id="teacher-notice-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      <span>One school. Every sport.</span>
+      <span>AIA Hub · Teacher Portal</span>
+    </footer>
+  </div>
+</body>
+</html>

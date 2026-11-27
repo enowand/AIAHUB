@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0d12">
+  <meta name="description" content="Season stories and photo highlights from AIA Hub sports.">
+  <title>Gallery | AIA Hub</title>
+
+  
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="gallery.css">
+  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="guard.js" defer></script>
+  <script src="gallery.js" defer></script>
+<link rel="icon" type="image/png" href="assets/aia-logo.png">
+</head>
+
+<body class="gallery-page" data-theme="dark">
+  <div class="rainbow-stripe" aria-hidden="true"></div>
+
+  <div class="home-shell">
+    <header class="topbar">
+      <a class="brand" href="home.html" aria-label="AIA Hub home">
+        <span class="brand-mark">
+          <img src="assets/aia-logo.png" alt="">
+        </span>
+        <span class="brand-name" aria-hidden="true">
+          <b>A</b><b>I</b><b>A</b><i> </i><b>H</b><b>u</b><b>b</b>
+        </span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link red" href="home.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z" />
+          </svg>
+          <span>Home</span>
+        </a>
+
+        <a class="nav-link orange" href="sports.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="m8.5 4 3.5 3 4.5-1M21 11l-4 2-1 5m-12-7 4 1 2 5" />
+          </svg>
+          <span>Sports</span>
+        </a>
+
+        <a class="nav-link yellow" href="gallery.html" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <circle cx="8.5" cy="9" r="1.5" />
+            <path d="m5 18 5-5 4 4 3-3 4 4" />
+          </svg>
+          <span>Gallery</span>
+        </a>
+
+        <a class="nav-link teal" href="exercise.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6.5 6.5v11m11-11v11M3 9v6m18-6v6M6.5 12h11" />
+          </svg>
+          <span>Exercise</span>
+        </a>
+
+        <a class="nav-link blue" href="about.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v5m0-8h.01" />
+          </svg>
+          <span>About</span>
+        </a>
+
+        <a class="nav-link pink" href="contact.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="m3 7 9 6 9-6" />
+          </svg>
+          <span>Contact</span>
+        </a>
+      </nav>
+
+      <div class="account-actions">
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Switch to light mode"
+          title="Switch theme"
+        >
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </svg>
+        </button>
+        <a class="login-link" href="login.html">Log in</a>
+        <a class="signup-link" href="signup.html">Sign up</a>
+      </div>
+    </header>
+
+    <main class="gallery-main">
+      <section
+        class="gallery-view"
+        id="gallery-home"
+        aria-labelledby="gallery-title"
+      >
+        <header class="gallery-heading">
+          <div>
+            <p class="eyebrow">AIA SCHOOL SPORTS · PHOTO ARCHIVE</p>
+            <h1 id="gallery-title">
+              Every season.<br>
+              <span>Every story.</span>
+            </h1>
+            <p>
+              Match days, school traditions and the people who bring the AIA
+              community together.
+            </p>
+          </div>
+          <a class="gallery-jump" href="#season-timeline">
+            Season timeline <span>↓</span>
+          </a>
+        </header>
+
+        <section
+          class="timeline-section"
+          id="season-timeline"
+          aria-labelledby="timeline-title"
+        >
+          <div class="timeline-heading">
+            <div>
+              <p class="eyebrow">THE YEAR IN MOMENTS</p>
+              <h2 id="timeline-title">Season timeline</h2>
+            </div>
+            <span class="timeline-count">SAMPLE SEASON · EDIT DATES IN gallery.js</span>
+          </div>
+
+          <ol class="season-track">
+            <li>
+              <time>12 SEP</time>
+              <strong>Season opener</strong>
+              <span>First fixtures</span>
+            </li>
+            <li class="is-current">
+              <time>18 OCT</time>
+              <strong>Inter-house finals</strong>
+              <span>Match highlights</span>
+            </li>
+            <li>
+              <time>08 NOV</time>
+              <strong>EASC Convention</strong>
+              <span>Convention moments</span>
+            </li>
+
+          </ol>
+        </section>
+
+        <section class="collection-section" aria-labelledby="collection-title">
+          <div class="collection-heading">
+            <div>
+              <h2 id="collection-title">Choose a collection</h2>
+              <p>Open a folder to browse its photographs.</p>
+            </div>
+            <span>SPORT · COMMUNITY · EVENTS</span>
+          </div>
+          <div
+            class="collection-grid"
+            id="collection-grid"
+            aria-live="polite"
+          ></div>
+        </section>
+
+        <section class="video-feature" aria-labelledby="gallery-video-title">
+          <div class="video-feature-copy">
+            <p class="eyebrow">SPORTS IN MOTION</p>
+            <h2 id="gallery-video-title">Matchday, <span>in motion.</span></h2>
+            <p>Highlights, celebrations and the moments that bring AIA sport to life.</p>
+            <span class="video-feature-note">SEASON HIGHLIGHTS</span>
+          </div>
+          <div
+            class="gallery-video-slot"
+            id="gallery-video-slot"
+            data-video-src=""
+            data-video-poster="assets/sport-football.svg"
+            aria-label="Sports video preview area"
+          >
+            <div class="video-slot-placeholder">
+              <img src="assets/sport-football.svg" alt="Illustrated football pitch placeholder">
+              <span class="video-play-mark" aria-hidden="true">▶</span>
+              <span class="video-slot-caption">
+                <strong>Sports highlights</strong>
+                <small>Your season video will appear here</small>
+              </span>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section
+        class="gallery-view collection-view"
+        id="collection-view"
+        aria-labelledby="collection-name"
+        hidden
+      >
+        <button
+          class="back-to-gallery"
+          id="back-to-gallery"
+          type="button"
+        >
+          ← &nbsp; All gallery collections
+        </button>
+
+        <header class="collection-title-row">
+          <div>
+            <p class="eyebrow" id="collection-type">SPORT COLLECTION</p>
+            <h1 id="collection-name">Football</h1>
+            <p id="collection-description"></p>
+          </div>
+          <span class="photo-count" id="photo-count">01 / 01</span>
+        </header>
+
+        <figure class="featured-photo" id="featured-photo"></figure>
+
+        <div class="photo-strip-wrap">
+          <div
+            class="photo-strip"
+            id="photo-strip"
+            aria-label="Collection photos"
+          ></div>
+          <div class="photo-nav">
+            <span id="photo-caption">
+              Photos will appear here when the collection is ready.
+            </span>
+            <span>
+              <button
+                type="button"
+                id="previous-photo"
+                aria-label="Previous photo"
+              >←</button>
+              <button
+                type="button"
+                id="next-photo"
+                aria-label="Next photo"
+              >→</button>
+            </span>
+          </div>
+        </div>
+        <div class="masonry-grid" id="photo-masonry" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>One school. Every sport.</span>
+      <span>AIA Hub</span>
+    </footer>
+  </div>
+<link rel="stylesheet" href="site-content.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="supabase-config.js" defer></script><script src="portal-common.js" defer></script><script src="site-content.js" defer></script>
+</body>
+</html>
+
+
