@@ -24,8 +24,6 @@
     const photo = photoData || profile.avatarUrl || "";
     const init = initials(name);
 
-    $("admin-photo-initials").textContent = init;
-    $("admin-preview-initials").textContent = init;
     putAvatar($("admin-photo-preview"), init, photo);
     putAvatar($("admin-preview-avatar"), init, photo);
     $("admin-preview-name").textContent = name;
@@ -36,29 +34,7 @@
   }
 
   function resizePhoto(file) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      const image = new Image();
-      reader.onerror = reject;
-      image.onerror = reject;
-      reader.onload = () => {
-        image.onload = () => {
-          const scale = Math.min(1, 640 / Math.max(image.width, image.height));
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.max(1, Math.round(image.width * scale));
-          canvas.height = Math.max(1, Math.round(image.height * scale));
-          const context = canvas.getContext("2d");
-          if (!context) {
-            reject(new Error("Could not prepare the image."));
-            return;
-          }
-          context.drawImage(image, 0, 0, canvas.width, canvas.height);
-          resolve(canvas.toDataURL("image/jpeg", 0.82));
-        };
-        image.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-    });
+    return window.AIA_PORTAL.prepareProfilePhoto(file, { size: 640, quality: 0.82 }).then((photo) => photo.dataUrl);
   }
 
   window.AIA_PORTAL.whenAuthReady(async function (auth) {
@@ -70,6 +46,14 @@
     const feedback = $("admin-profile-feedback");
     const photoInput = form.elements.photo;
     const photoStatus = $("admin-photo-status");
+    const saveButton = form.querySelector('[type="submit"]');
+    let preparingPhoto = false;
+    let saving = false;
+    function updateSaveButton() {
+      saveButton.disabled = preparingPhoto || saving;
+      saveButton.textContent = saving ? "Saving…" : "Save profile";
+    }
+    feedback.textContent = "Loading your profile…";
 
     try {
       profile = JSON.parse(localStorage.getItem(localKey) || "{}");
@@ -82,7 +66,8 @@
       profile.fullName = profile.fullName || user.user_metadata?.full_name || user.email?.split("@")[0] || "";
       if (client) {
         try {
-          const result = await client.from("admin_profiles").select("*").eq("user_id", user.id).maybeSingle();
+          const result = await client.from("admin_profiles").select("*").eq("user_id", user.id)
+            .abortSignal(AbortSignal.timeout(15000)).maybeSingle();
           if (result.error) {
             feedback.textContent = "Could not load your saved admin profile: " + result.error.message;
           } else if (result.data) {
@@ -109,6 +94,8 @@
     form.elements.phone.value = profile.phone || "";
     form.elements.bio.value = profile.bio || "";
     render();
+    form.inert = false;
+    if (feedback.textContent === "Loading your profile…") feedback.textContent = "";
 
     function sync() {
       profile = {
@@ -128,12 +115,6 @@
       const file = photoInput.files?.[0];
       if (!file) return;
 
-      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-        feedback.textContent = "Choose a JPG, PNG, or WebP image.";
-        photoStatus.textContent = "Unsupported image type.";
-        photoInput.value = "";
-        return;
-      }
       if (file.size > 8 * 1024 * 1024) {
         feedback.textContent = "Choose a photo smaller than 8 MB.";
         photoStatus.textContent = "This file is too large.";
@@ -142,6 +123,9 @@
       }
 
       photoStatus.textContent = "Preparing " + file.name + "…";
+      preparingPhoto = true;
+      photoInput.disabled = true;
+      updateSaveButton();
       try {
         photoData = await resizePhoto(file);
         profile.avatarUrl = photoData;
@@ -149,13 +133,22 @@
         photoStatus.textContent = file.name + " selected. Save your profile to keep it.";
         feedback.textContent = "Photo preview ready. Save your profile to upload it to your account.";
       } catch (error) {
-        feedback.textContent = "That image could not be opened. Choose a JPG, PNG, or WebP image.";
-        photoStatus.textContent = "Could not read this image.";
+        feedback.textContent = error.message || "Could not prepare this image. Try a JPG, PNG, or WebP photo.";
+        photoStatus.textContent = "Could not read this image. Choose another photo and try again.";
+        photoInput.value = "";
+      } finally {
+        preparingPhoto = false;
+        photoInput.disabled = false;
+        updateSaveButton();
       }
     });
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (saving || preparingPhoto) return;
+      saving = true;
+      updateSaveButton();
+      feedback.textContent = "Saving your profile…";
       sync();
       profile.avatarUrl = photoData || profile.avatarUrl || "";
 
@@ -177,7 +170,7 @@
             bio: profile.bio,
             phone: profile.phone,
             avatar_url: profile.avatarUrl
-          }, { onConflict: "user_id" });
+          }, { onConflict: "user_id" }).abortSignal(AbortSignal.timeout(15000));
           synced = !result.error;
           syncError = result.error?.message || "";
         } catch (error) {
@@ -200,6 +193,8 @@
           : "Could not save the profile on this device.";
         $("admin-profile-save-state").textContent = localSaved ? "Saved on device" : "Not saved";
       }
+      saving = false;
+      updateSaveButton();
     });
 
     const menu = document.querySelector(".menu-toggle");

@@ -89,6 +89,17 @@
     }
   }
 
+  function ensureDashboardLink(actions, role, menu) {
+    let link = actions.querySelector(".dashboard-link");
+    if (!link) {
+      link = document.createElement("a");
+      link.className = "dashboard-link";
+      link.textContent = "Dashboard";
+    }
+    link.href = dashboardFor(role);
+    actions.insertBefore(link, menu || null);
+  }
+
   function updateNavbar(user, role) {
     const actions = document.querySelector(".account-actions");
     if (!actions || !user || actions.querySelector(".admin-logout")) return;
@@ -96,6 +107,7 @@
     const name = accountDisplayName(user);
     const existingMenu = actions.querySelector(".aia-account-menu");
     if (existingMenu) {
+      ensureDashboardLink(actions, role, existingMenu);
       fillAccountAvatar(existingMenu.querySelector(".aia-account-avatar"), user);
       const nameEl = existingMenu.querySelector(".aia-account-name");
       if (nameEl) nameEl.textContent = name;
@@ -120,14 +132,14 @@
         '<span class="aia-account-avatar' + (avatarUrl ? ' has-photo' : '') + '" aria-hidden="true">' +
           (avatarUrl ? '<img src="' + escapeHtml(avatarUrl) + '" alt="">' : escapeHtml(initials)) +
         '</span>' +
-        '<span class="aia-account-name">' + escapeHtml(name) + '</span><span class="aia-account-chevron" aria-hidden="true">⌄</span>' +
+        '<span class="aia-account-name">' + escapeHtml(name) + '</span>' +
       '</button><div class="aia-account-popover" hidden>' +
         '<p class="aia-account-label">SIGNED IN AS</p><p class="aia-account-email">' + escapeHtml(user.email || "AIA Hub account") + '</p>' +
         '<a href="account.html">Account preferences</a>' +
-        '<a href="' + escapeHtml(dashboardFor(role)) + '">Dashboard</a>' +
         '<button class="aia-account-signout" type="button">Sign out</button>' +
       '</div>';
     actions.append(menu);
+    ensureDashboardLink(actions, role, menu);
 
     const trigger = menu.querySelector(".aia-account-trigger");
     const popover = menu.querySelector(".aia-account-popover");

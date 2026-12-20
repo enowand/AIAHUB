@@ -2,7 +2,7 @@
 
 The site is connected to the two videos in `assets/videos`:
 
-- `Virtual Tour.mp4` is the moving background on the cover page (`index.html`). It starts muted, fills the screen, and loops. A dark tint keeps the words readable. If motion is reduced or the video cannot play, the cover photo remains as the background.
+- `Virtual Tour.mp4` is the only background media on the cover page (`index.html`). It starts muted, fills the screen, and loops. A dark tint keeps the words readable. While it loads, the page uses a plain theme-coloured background; it does not show the old running photo.
 - `Class Project video.mp4` is the player on the home page (`home.html`). Visitors press play, and can pause or seek with the video controls. It does not autoplay and waits to load until someone plays it.
 
 ## Replacing either video

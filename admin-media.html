@@ -1,2 +1,111 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gallery Media | AIA Hub Admin</title><link rel="stylesheet" href="account.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="admin-content.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="guard.js" defer></script><script src="portal-common.js" defer></script><script src="admin-media.js" defer></script><link rel="icon" type="image/png" href="assets/aia-logo.png">
-</head><body data-theme="dark" data-require-role="admin"><div class="rainbow-stripe" aria-hidden="true"></div><div class="home-shell"><header class="topbar"><a class="brand" href="admin.html"><span class="brand-mark"><img src="assets/aia-logo.png" alt=""></span><span class="brand-name"><b>A</b><b>I</b><b>A</b><i> </i><b>H</b><b>u</b><b>b</b></span></a><nav class="main-nav"><a class="nav-link blue" href="admin.html"><span>Admin Hub</span></a><a class="nav-link orange" href="admin-announcements.html"><span>Announcements</span></a><a class="nav-link teal" href="gallery.html"><span>Gallery</span></a></nav><div class="account-actions"><button class="theme-toggle" type="button" aria-label="Switch theme">◐</button><button class="admin-logout" type="button" id="admin-logout">Log out</button></div></header><main class="page-content admin-content-workspace"><section class="admin-content-welcome"><div><span class="ac-eyebrow">ADMIN PUBLISHING</span><h1>Gallery media</h1><p>Upload photos and videos directly into a collection. They’ll appear in the public gallery.</p></div><a href="admin.html" class="ac-link">← Admin Hub</a></section><nav class="ac-tabs"><a href="admin-media.html">Gallery media</a><a href="admin-announcements.html">Announcements</a><a href="gallery.html">View gallery ↗</a></nav><p class="ac-feedback" id="media-feedback" role="status" aria-live="polite"></p><section class="ac-panel"><header><span class="ac-eyebrow">ADD TO COLLECTION</span><h2>Publish a photo or video</h2><p>Choose the right collection and add a useful caption.</p></header><form id="media-form" class="ac-form"><label>Collection<select name="collection" required><option value="football">Football</option><option value="basketball">Basketball</option><option value="table-tennis">Table tennis</option><option value="volleyball">Volleyball</option><option value="netball">Netball</option><option value="swimming">Swimming</option><option value="chess">Chess</option><option value="easc-convention">EASC Convention</option><option value="school-events">School events</option></select></label><label>Title<input name="title" maxlength="120" required></label><label>Caption<textarea name="caption" maxlength="500" rows="3"></textarea></label><label>Choose photo or video<input name="file" type="file" accept="image/*,video/*" required><small>Maximum file size: 50 MB</small></label><div class="ac-preview" id="media-preview"><span>Selected media preview appears here.</span></div><button class="ac-button" type="submit">Upload and publish</button></form></section><section class="ac-panel ac-published"><header><span class="ac-eyebrow">LIVE IN THE GALLERY</span><h2>Published media</h2></header><div class="ac-media-grid" id="media-list"><div class="ac-empty">Loading published items…</div></div></section></main></div></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gallery Media | AIA Hub Admin</title>
+    <link rel="stylesheet" href="account.css">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="admin-content.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="guard.js" defer></script>
+    <script src="portal-common.js" defer></script>
+    <script src="gallery-catalog.js" defer></script>
+    <script src="admin-media.js" defer></script>
+    <link rel="icon" type="image/png" href="assets/aia-logo.png">
+  </head>
+  <body data-theme="dark" data-require-role="admin">
+    <div class="rainbow-stripe" aria-hidden="true"></div>
+    <div class="home-shell">
+      <header class="topbar">
+        <a class="brand" href="admin.html">
+          <span class="brand-mark">
+            <img src="assets/aia-logo.png" alt=""></span>
+            <span class="brand-name">
+              <b>A</b><b>I</b><b>A</b><i> </i><b>H</b><b>u</b><b>b</b>
+            </span>
+          </a>
+          <nav class="main-nav">
+            <a class="nav-link blue" href="admin.html">
+              <span>Admin Hub</span>
+            </a>
+            <a class="nav-link orange" href="admin-announcements.html">
+              <span>Announcements</span>
+            </a>
+            <a class="nav-link teal" href="gallery.html">
+              <span>Gallery</span>
+            </a>
+          </nav>
+          <div class="account-actions">
+            <button class="theme-toggle" type="button" aria-label="Switch theme">◐</button>
+            <button class="admin-logout" type="button" id="admin-logout">Log out</button>
+          </div>
+        </header>
+        <main class="page-content admin-content-workspace">
+          <section class="admin-content-welcome">
+            <div>
+              <span class="ac-eyebrow">ADMIN PUBLISHING</span>
+              <h1>Gallery media</h1>
+              <p>Upload photos and videos directly into a collection. They’ll appear in the public gallery.</p>
+            </div>
+            <a href="admin.html" class="ac-link">← Admin Hub</a>
+          </section>
+          <nav class="ac-tabs">
+            <a href="admin-media.html">Gallery media</a>
+            <a href="admin-announcements.html">Announcements</a>
+            <a href="gallery.html">View gallery ↗</a>
+          </nav>
+          <p class="ac-feedback" id="media-feedback" role="status" aria-live="polite"></p>
+          <section class="ac-panel">
+            <header>
+              <span class="ac-eyebrow">ADD TO COLLECTION</span>
+              <h2>Publish a photo or video</h2>
+              <p>Choose the right collection and add a useful caption.</p>
+            </header>
+            <form id="media-form" class="ac-form">
+              <label>Collection<select name="collection" required>
+                <option value="football">Football</option>
+                <option value="basketball">Basketball</option>
+                <option value="table-tennis">Table tennis</option>
+                <option value="volleyball">Volleyball</option>
+                <option value="netball">Netball</option>
+                <option value="swimming">Swimming</option>
+                <option value="chess">Chess</option>
+                <option value="easc-convention">EASC Convention</option>
+                <option value="school-events">School events</option>
+              </select>
+            </label>
+            <label>Title<input name="title" maxlength="120" required>
+            </label>
+            <label>Caption
+              <textarea name="caption" maxlength="500" rows="3"></textarea>
+            </label>
+            <label>Choose photo or video<input name="file" type="file" accept="image/*,video/*" required>
+              <small>Maximum file size: 50 MB</small>
+            </label>
+            <div class="ac-preview" id="media-preview">
+              <span>Selected media preview appears here.</span>
+            </div>
+            <button class="ac-button" type="submit">Upload and publish</button>
+          </form>
+        </section>
+        <section class="ac-panel ac-published">
+          <header>
+            <span class="ac-eyebrow">LIVE IN THE GALLERY</span>
+            <h2>Manage gallery media</h2>
+            <p>Remove uploads or hide existing gallery photos. Hidden photos can be restored here.</p>
+          </header>
+          <div class="media-filters">
+            <label>Collection<select id="media-collection-filter"><option value="">All collections</option></select></label>
+            <label>Media status<select id="media-status-filter"><option value="all">Visible media</option><option value="hidden">Hidden photos</option></select></label>
+          </div>
+          <div class="ac-media-grid" id="media-list">
+            <div class="ac-empty">Loading published items…</div>
+          </div>
+          <button class="ac-link" type="button" id="media-load-more" hidden>Show more</button>
+        </section>
+      </main>
+    </div>
+  </body>
+  </html>

@@ -62,3 +62,42 @@ body[data-theme="light"] .admin-content-workspace .ac-announcement-panel {
 .ac-announcement strong,
 .ac-media-copy strong { font-weight: 550; }
 .ac-empty { padding: 15px; border-radius: 10px; }
+.media-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 240px));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.media-filters label {
+  display: grid;
+  gap: 6px;
+  color: var(--ac-muted);
+  font-size: 12px;
+}
+
+.media-filters select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--ac-line);
+  border-radius: 10px;
+  color: var(--ac-ink);
+  background: var(--ac-surface);
+}
+
+#media-load-more {
+  margin-top: 16px;
+  border: 1px solid var(--ac-line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: var(--ac-surface);
+  cursor: pointer;
+}
+
+#media-load-more[hidden] { display: none; }
+.ac-remove:disabled { opacity: .5; cursor: not-allowed; }
+
+@media (max-width: 500px) {
+  .media-filters { grid-template-columns: minmax(0, 1fr); }
+}

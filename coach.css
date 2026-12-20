@@ -687,3 +687,176 @@ body[data-theme="light"] .attendance-check-wrap input:checked + span { color: #0
     padding: 15px;
   }
 }
+
+/* Refined coach workspace: quiet light surfaces, clear accents, and a useful side column. */
+body[data-theme="light"] .coach-workspace {
+  --coach-ink: #1b2738;
+  --coach-muted: #526174;
+  --coach-surface: #ffffff;
+  --coach-soft: #f5f8fc;
+  --coach-line: #dbe4ee;
+  --card-shadow: 0 12px 30px rgb(31 48 70 / 7%);
+}
+
+body[data-theme="light"] .coach-welcome {
+  border-color: #dbe4ee;
+  background:
+    radial-gradient(ellipse at 88% 14%, rgb(120 87 255 / 7%), transparent 37%),
+    linear-gradient(125deg, #ffffff, #f4f7fb 72%, #f9f6ff);
+  box-shadow: 0 14px 34px rgb(31 48 70 / 7%);
+}
+
+body[data-theme="light"] .coach-welcome h1 span { color: #6e4ab6; }
+body[data-theme="light"] .coach-nav {
+  border: 1px solid #dbe4ee;
+  background: #ffffff;
+  box-shadow: 0 8px 22px rgb(31 48 70 / 5%);
+}
+body[data-theme="light"] .coach-nav a { color: #526174; }
+body[data-theme="light"] .coach-nav a.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #6948bb, #4c3b9e);
+  box-shadow: 0 5px 14px rgb(78 61 158 / 18%);
+}
+
+body[data-theme="light"] .coach-metric {
+  --coach-muted: #526174;
+  min-height: 134px;
+  border-color: #dbe4ee;
+  border-top: 3px solid #6b82a0;
+  background: #ffffff;
+  color: #1b2738;
+  box-shadow: 0 9px 22px rgb(31 48 70 / 5%);
+}
+body[data-theme="light"] .coach-metric.metric-pink { border-top-color: #b33170; }
+body[data-theme="light"] .coach-metric.metric-green { border-top-color: #08734b; }
+body[data-theme="light"] .coach-metric.metric-orange { border-top-color: #a94e00; }
+body[data-theme="light"] .coach-metric.metric-purple { border-top-color: #6545b5; }
+body[data-theme="light"] .coach-metric i { color: color-mix(in srgb, var(--metric) 55%, #1b2738); }
+body[data-theme="light"] .coach-metric:hover {
+  border-color: #b8c8da;
+  box-shadow: 0 13px 27px rgb(31 48 70 / 9%);
+}
+
+body[data-theme="light"] .coach-view-panel[data-view-panel] .coach-panel-card,
+body[data-theme="light"] .coach-view-panel[data-view-panel="overview"] .coach-overview-columns .coach-panel-card:first-child,
+body[data-theme="light"] .coach-view-panel[data-view-panel="overview"] .coach-overview-columns .coach-panel-card:last-child {
+  border-color: #dbe4ee;
+  background: #ffffff;
+  box-shadow: 0 10px 26px rgb(31 48 70 / 5%);
+}
+
+body[data-theme="light"] .coach-shortcuts > a,
+body[data-theme="light"] .coach-record,
+body[data-theme="light"] .attendance-player,
+body[data-theme="light"] .coach-managed-student,
+body[data-theme="light"] .coach-leader-row,
+body[data-theme="light"] .coach-public-player-row,
+body[data-theme="light"] .coach-public-stat-row {
+  border-color: #e1e8f0;
+  background: #f8fafc;
+}
+
+body[data-theme="light"] .coach-shortcuts > a:hover,
+body[data-theme="light"] .attendance-history-card button:hover,
+body[data-theme="light"] .attendance-roster-actions button:hover {
+  border-color: #9eb6d0;
+  background: #f2f6fb;
+}
+
+body[data-theme="light"] .coach-panel-heading > a { color: #236ca9; }
+body[data-theme="light"] .coach-feedback { color: #08734b; }
+body[data-theme="light"] .coach-action.approve { color: #08734b; border-color: #a8d8bf; }
+body[data-theme="light"] .coach-action.decline { color: #a12d43; border-color: #ecc2cb; }
+body[data-theme="light"] .coach-status { color: #805d08; background: #fff7df; }
+body[data-theme="light"] .coach-status.status-approved,
+body[data-theme="light"] .coach-status.status-present { color: #176347; background: #e8f6ee; }
+body[data-theme="light"] .coach-status.status-rejected,
+body[data-theme="light"] .coach-status.status-absent { color: #a12d43; background: #fff0f2; }
+body[data-theme="light"] .coach-status.status-late { color: #80530b; background: #fff3dc; }
+
+body[data-theme="light"] .coach-empty {
+  border-color: #dbe4ee;
+  background: #f5f8fc;
+  color: #526174;
+}
+body[data-theme="light"] .coach-empty > span {
+  background: #e9eff8;
+  color: #425b7a;
+}
+body[data-theme="light"] .coach-empty strong { color: #1b2738; }
+body[data-theme="light"] .coach-sync-note {
+  border-color: #e5d5a7;
+  background: #fff9e9;
+}
+body[data-theme="light"] .coach-sync-note strong { color: #3d3527; }
+body[data-theme="light"] .coach-sync-note a,
+body[data-theme="light"] .coach-sync-details { color: #80530b; }
+
+body[data-theme="light"] .attendance-roster-actions {
+  border-color: #dbe4ee;
+  background: #f7f9fc;
+}
+body[data-theme="light"] .attendance-player:has(.attendance-check-wrap input:checked) {
+  border-color: #91c8a9;
+  background: #edf8f1;
+}
+body[data-theme="light"] .attendance-roster-actions .attendance-count {
+  color: #176347;
+  background: #e8f6ee;
+}
+body[data-theme="light"] .attendance-check-wrap input:checked + span { color: #176347; }
+
+.coach-view-panel[data-view-panel="overview"] .coach-overview-columns,
+.coach-view-panel[data-view-panel="attendance"] .coach-two-column,
+.coach-view-panel[data-view-panel="stats"] .coach-two-column,
+.coach-view-panel[data-view-panel="announcements"] .coach-two-column,
+.coach-view-panel[data-view-panel="sessions"] .coach-two-column,
+.coach-view-panel[data-view-panel="roster"] .coach-public-editors {
+  grid-template-columns: minmax(0, 1.25fr) minmax(270px, 0.75fr);
+  gap: 20px;
+}
+
+@media (max-width: 920px) {
+  .coach-view-panel[data-view-panel="overview"] .coach-overview-columns,
+  .coach-view-panel[data-view-panel="attendance"] .coach-two-column,
+  .coach-view-panel[data-view-panel="stats"] .coach-two-column,
+  .coach-view-panel[data-view-panel="announcements"] .coach-two-column,
+  .coach-view-panel[data-view-panel="sessions"] .coach-two-column,
+  .coach-view-panel[data-view-panel="roster"] .coach-public-editors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Give the coach overview a vivid welcome banner while keeping its text clear. */
+body[data-theme="light"] .coach-welcome {
+  --coach-ink: #ffffff;
+  --coach-muted: rgb(255 255 255 / 88%);
+  border-color: rgb(255 255 255 / 42%);
+  background: linear-gradient(118deg, #5424bd 0%, #8230d7 50%, #dc368e 100%);
+  box-shadow: 0 18px 40px rgb(109 43 183 / 27%);
+}
+body[data-theme="light"] .coach-welcome::after {
+  border-color: rgb(255 230 91 / 52%);
+  box-shadow:
+    0 0 0 24px rgb(255 230 91 / 10%),
+    0 0 0 48px rgb(255 255 255 / 8%);
+}
+body[data-theme="light"] .coach-welcome .coach-eyebrow { color: #ffe66b; }
+body[data-theme="light"] .coach-welcome h1,
+body[data-theme="light"] .coach-welcome p { color: #ffffff; }
+body[data-theme="light"] .coach-welcome h1 span {
+  color: #ffe66b;
+  text-shadow: 0 2px 14px rgb(39 16 90 / 22%);
+}
+body[data-theme="light"] .coach-welcome .portal-btn:not(.primary) {
+  border-color: rgb(255 255 255 / 62%);
+  background: #ffffff;
+  color: #492373;
+}
+body[data-theme="light"] .coach-welcome .portal-btn.primary {
+  border: 0;
+  background: linear-gradient(115deg, #ffe456, #ff9c2f);
+  color: #38200e;
+  box-shadow: 0 8px 20px rgb(55 20 116 / 20%);
+}

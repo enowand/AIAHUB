@@ -1,2 +1,92 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Announcements | AIA Hub Admin</title><link rel="stylesheet" href="account.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="admin-content.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="guard.js" defer></script><script src="portal-common.js" defer></script><script src="admin-announcements.js" defer></script><link rel="icon" type="image/png" href="assets/aia-logo.png">
-</head><body data-theme="dark" data-require-role="admin"><div class="rainbow-stripe" aria-hidden="true"></div><div class="home-shell"><header class="topbar"><a class="brand" href="admin.html"><span class="brand-mark"><img src="assets/aia-logo.png" alt=""></span><span class="brand-name"><b>A</b><b>I</b><b>A</b><i> </i><b>H</b><b>u</b><b>b</b></span></a><nav class="main-nav"><a class="nav-link blue" href="admin.html"><span>Admin Hub</span></a><a class="nav-link orange" href="admin-media.html"><span>Gallery media</span></a><a class="nav-link teal" href="gallery.html"><span>Gallery</span></a></nav><div class="account-actions"><button class="theme-toggle" type="button" aria-label="Switch theme">◐</button><button class="admin-logout" type="button" id="admin-logout">Log out</button></div></header><main class="page-content admin-content-workspace"><section class="admin-content-welcome"><div><span class="ac-eyebrow">ADMIN PUBLISHING</span><h1>Announcements</h1><p>Publish clear updates for the right people across AIA Hub.</p></div><a href="admin.html" class="ac-link">← Admin Hub</a></section><nav class="ac-tabs"><a href="admin-media.html">Gallery media</a><a href="admin-announcements.html">Announcements</a></nav><p class="ac-feedback" id="announcement-feedback" role="status" aria-live="polite"></p><div class="ac-columns"><section class="ac-panel ac-announcement-panel"><header><span class="ac-eyebrow">NEW MESSAGE</span><h2>Write an announcement</h2><p>Visitors will see public announcements; signed-in dashboards show the matching audience.</p></header><form id="announcement-form" class="ac-form"><label>Title<input name="title" maxlength="120" required></label><label>Message<textarea name="body" maxlength="1200" rows="7" required></textarea></label><label>Audience<select name="audience"><option value="everyone">Everyone</option><option value="students">Students</option><option value="coaches">Coaches</option><option value="clubs">Club accounts</option></select></label><button class="ac-button purple" type="submit">Publish announcement</button></form></section><section class="ac-panel"><header><span class="ac-eyebrow">PUBLISHED</span><h2>Recent announcements</h2><p>Latest updates from AIA Hub administrators.</p></header><div class="ac-list" id="announcement-list"><div class="ac-empty">Loading announcements…</div></div></section></div></main></div></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Announcements | AIA Hub Admin</title>
+    <link rel="stylesheet" href="account.css">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="admin-content.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="guard.js" defer></script>
+    <script src="portal-common.js" defer></script>
+    <script src="admin-announcements.js" defer></script>
+    <link rel="icon" type="image/png" href="assets/aia-logo.png">
+  </head>
+  <body data-theme="dark" data-require-role="admin">
+    <div class="rainbow-stripe" aria-hidden="true"></div>
+    <div class="home-shell">
+      <header class="topbar">
+        <a class="brand" href="admin.html">
+          <span class="brand-mark">
+            <img src="assets/aia-logo.png" alt="">
+          </span><span class="brand-name">
+            <b>A</b><b>I</b><b>A</b><i> </i><b>H</b><b>u</b><b>b</b>
+          </span>
+        </a>
+        <nav class="main-nav">
+          <a class="nav-link blue" href="admin.html">
+            <span>Admin Hub</span>
+          </a>
+          <a class="nav-link orange" href="admin-media.html">
+            <span>Gallery media</span>
+          </a>
+          <a class="nav-link teal" href="gallery.html">
+            <span>Gallery</span>
+          </a>
+        </nav>
+        <div class="account-actions">
+          <button class="theme-toggle" type="button" aria-label="Switch theme">◐</button>
+          <button class="admin-logout" type="button" id="admin-logout">Log out</button>
+        </div>
+      </header>
+      <main class="page-content admin-content-workspace">
+        <section class="admin-content-welcome">
+          <div>
+            <span class="ac-eyebrow">ADMIN PUBLISHING</span>
+            <h1>Announcements</h1>
+            <p>Publish clear updates for the right people across AIA Hub.</p>
+          </div>
+          <a href="admin.html" class="ac-link">← Admin Hub</a>
+        </section>
+        <nav class="ac-tabs">
+          <a href="admin-media.html">Gallery media</a>
+          <a href="admin-announcements.html">Announcements</a>
+        </nav>
+        <p class="ac-feedback" id="announcement-feedback" role="status" aria-live="polite"></p>
+        <div class="ac-columns">
+          <section class="ac-panel ac-announcement-panel">
+            <header>
+              <span class="ac-eyebrow">NEW MESSAGE</span>
+              <h2>Write an announcement</h2>
+              <p>Visitors will see public announcements; signed-in dashboards show the matching audience.</p>
+            </header>
+            <form id="announcement-form" class="ac-form">
+              <label>Title<input name="title" maxlength="120" required></label>
+              <label>Message<textarea name="body" maxlength="1200" rows="7" required></textarea></label>
+              <label>Audience<select name="audience">
+                <option value="everyone">Everyone</option>
+                <option value="students">Students</option>
+                <option value="coaches">Coaches</option>
+                <option value="clubs">Club accounts</option>
+              </select>
+            </label>
+            <button class="ac-button purple" type="submit">Publish announcement</button>
+          </form>
+        </section>
+        <section class="ac-panel">
+          <header>
+            <span class="ac-eyebrow">PUBLISHED</span>
+            <h2>Recent announcements</h2>
+            <p>Latest updates from AIA Hub administrators.</p>
+          </header>
+          <div class="ac-list" id="announcement-list">
+            <div class="ac-empty">Loading announcements…</div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

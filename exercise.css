@@ -158,3 +158,77 @@ body[data-theme="light"] .routine-focus span { color:#623ad1; }
 body[data-theme="light"] .routine-adjustment { border-left-color:#ff8a24; background:#ffebd5; }
 body[data-theme="light"] .routine-adjustment > span { color:#a95400; }
 body[data-theme="light"] .routine-steps li::before { color:#7146dc; }
+
+/* Keep the two light-mode builder panels soft, with the rest of the page unchanged. */
+body[data-theme="light"] .routine-form {
+  border: 1px solid #e9dce6;
+  border-top: 3px solid #d48cad;
+  background: linear-gradient(145deg, #fff9fc, #ffffff 76%);
+  box-shadow: 0 16px 34px rgb(78 45 120 / 8%);
+}
+body[data-theme="light"] .form-section-heading > span {
+  color: #76516e;
+  background: linear-gradient(135deg, #f2e3ee, #eee7f4);
+  box-shadow: 0 5px 12px rgb(95 69 105 / 8%);
+}
+body[data-theme="light"] .routine-form .form-grid input,
+body[data-theme="light"] .routine-form .form-grid select,
+body[data-theme="light"] .routine-form .form-grid textarea {
+  border-color: #e5dce5;
+  background: #ffffff;
+  color: #24172e;
+}
+body[data-theme="light"] .routine-form .form-grid input:focus,
+body[data-theme="light"] .routine-form .form-grid select:focus,
+body[data-theme="light"] .routine-form .form-grid textarea:focus {
+  border-color: #c77d9f;
+  box-shadow: 0 0 0 3px rgb(199 125 159 / 14%);
+}
+body[data-theme="light"] .routine-form .form-note,
+body[data-theme="light"] .routine-form .optional {
+  color: #716678;
+}
+body[data-theme="light"] .plan-panel {
+  --text: #292131;
+  --muted: #746b7d;
+  --rule: rgb(62 42 77 / 13%);
+  --surface-raised: #eee9f2;
+  border: 1px solid #e3dbe9;
+  border-top: 3px solid #b995ca;
+  background: linear-gradient(145deg, #fbf9fd, #f4f0f7 76%, #ffffff);
+  box-shadow: 0 16px 34px rgb(78 45 120 / 8%);
+}
+body[data-theme="light"] .plan-panel .card-eyebrow {
+  color: #826991;
+}
+body[data-theme="light"] .plan-panel .audio-button {
+  border-color: #d7cbdf;
+  background: #f2edf6;
+  color: #765b88;
+}
+body[data-theme="light"] .plan-panel .routine-focus {
+  border-left-color: #a985bd;
+  background: #eee8f4;
+  color: #30263a;
+}
+body[data-theme="light"] .plan-panel .routine-focus span {
+  color: #765b88;
+}
+body[data-theme="light"] .plan-panel .routine-adjustment {
+  border-left-color: #d3a071;
+  background: #fbf0e4;
+  color: #45352a;
+  box-shadow: 0 6px 16px rgb(88 65 49 / 7%);
+}
+body[data-theme="light"] .plan-panel .routine-adjustment > span {
+  color: #8a603b;
+}
+body[data-theme="light"] .plan-panel .routine-adjustment p {
+  color: #45352a;
+}
+body[data-theme="light"] .plan-panel .routine-steps li::before {
+  color: #85689a;
+}
+body[data-theme="light"] .plan-panel .plan-panel-bottom {
+  color: #746b7d;
+}

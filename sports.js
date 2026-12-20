@@ -78,7 +78,7 @@
   }
   function radarChart(sport, team) {
     if (team.isNamedRoster) {
-      return '<div class="empty-state roster-footnote" role="status" style="margin:0;padding:20px;text-align:left"><strong>Performance data is not available yet.</strong><p>Ratings will appear when verified statistics are added.</p></div>';
+      return '<div class="skill-empty-state" role="status"><span class="skill-empty-mark" aria-hidden="true">✦</span><div><strong>Performance data is not available yet.</strong><p>Ratings will appear when verified statistics are added.</p></div></div>';
     }
     const colors = ['#ffd52e','#16ddd2','#ff3297','#00d47b','#ad42ef'];
     const players = team.players.slice(0, 5);
@@ -243,11 +243,24 @@
     }).join('');
   }
   function detailMarkup(sport) {
-    return '<article class="sport-detail" style="--sport-tone:' + safe(sport.tone) + '"><section class="sport-banner"><img class="sport-banner-art" src="' + safe(sport.art) + '" alt="" aria-hidden="true"><div class="sport-banner-copy"><p class="eyebrow">AIA school sports · season overview</p><h1>' + safe(sport.name) + '</h1><p class="sport-motto">' + safe(sport.motto) + '</p><div class="banner-rule"></div></div></section>' +
-      '<section class="registration-card" id="registration"><div class="registration-heading"><h2 class="panel-title">Register</h2><p>Send a request and the coach will place you in the right squad.</p></div><form class="registration-form" id="registration-form"><label>Your name<input name="name" autocomplete="name" placeholder="Full name" required></label><label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@school.edu" required></label><button class="gradient-button" type="submit">Request to join <span>→</span></button></form></section>' +
-      '<section class="stat-strip" aria-label="' + safe(sport.name) + ' summary statistics">' + sport.stats.map(function (stat) { return '<article class="stat-item"><div class="stat-top"><span class="stat-label">' + safe(stat[0]) + '</span><strong class="stat-value">' + safe(stat[1]) + '</strong></div><div class="stat-leader"><span>' + safe(stat[2] || 'Leader') + '</span><strong>' + safe(stat[3] || 'Team player') + '</strong></div></article>'; }).join('') + '</section>' +
-      '<section class="sport-dashboard-grid"><section class="detail-panel"><div class="panel-heading"><div><h2 class="panel-title">Squad skill profile</h2><p class="panel-subtitle">Sample player ratings across key areas</p></div><span class="sample-data">Radar · markers</span></div><div id="performance-chart"></div></section></section><div id="team-browser"></div><div class="detail-columns"><section class="detail-panel"><h2 class="panel-title">Attendance</h2><p class="panel-subtitle">Recent team sessions · sample figures</p><table class="attendance-table"><thead><tr><th>Date</th><th>Present</th><th>Absent</th><th>Rate</th></tr></thead><tbody>' + attendanceRows(sport) + '</tbody></table></section>' +
-      '<section class="detail-panel"><h2 class="panel-title">Announcements</h2><p class="panel-subtitle">What the team should know</p><div class="notice-list">' + sport.announcements.map(function (notice) { return '<article class="notice"><time>' + safe(notice.date) + '</time><p>' + safe(notice.message) + '</p></article>'; }).join('') + '</div></section></div></article>';
+    const statCards = sport.stats.map(function (stat) {
+      return '<article class="stat-item"><div class="stat-top"><span class="stat-label">' + safe(stat[0]) + '</span><strong class="stat-value">' + safe(stat[1]) + '</strong></div><div class="stat-leader"><span>' + safe(stat[2] || 'Leader') + '</span><strong>' + safe(stat[3] || 'Team player') + '</strong></div></article>';
+    }).join('');
+    const attendance = Array.isArray(sport.attendance) && sport.attendance.length
+      ? '<table class="attendance-table"><thead><tr><th>Date</th><th>Present</th><th>Absent</th><th>Rate</th></tr></thead><tbody>' + attendanceRows(sport) + '</tbody></table>'
+      : '<p class="empty-state" role="status">No attendance has been recorded yet.</p>';
+    const announcements = sport.announcements.map(function (notice) {
+      return '<article class="notice"><time>' + safe(notice.date) + '</time><p>' + safe(notice.message) + '</p></article>';
+    }).join('');
+
+    return '<article class="sport-detail" style="--sport-tone:' + safe(sport.tone) + '">' +
+      '<section class="sport-banner"><img class="sport-banner-art" src="' + safe(sport.art) + '" alt="" aria-hidden="true"><div class="sport-banner-copy"><p class="eyebrow">AIA school sports · season overview</p><h1>' + safe(sport.name) + '</h1><p class="sport-motto">' + safe(sport.motto) + '</p><div class="banner-rule"></div></div></section>' +
+      '<section class="registration-card registration-card-link" id="registration"><div class="registration-heading"><h2 class="panel-title">Register</h2><p>Send a request and the coach will place you in the right squad.</p></div><a class="gradient-button registration-cta" href="sport-register.html?sport=' + encodeURIComponent(sport.id) + '">Register <span aria-hidden="true">→</span></a></section>' +
+      '<section class="season-stats" aria-label="' + safe(sport.name) + ' season statistics"><div class="season-stats-heading"><div><p class="eyebrow">Season overview</p><h2>Key numbers</h2></div><span>Team leaders</span></div><div class="stat-strip">' + statCards + '</div></section>' +
+      '<section class="detail-panel performance-panel"><div class="panel-heading"><div><p class="eyebrow">Performance</p><h2 class="panel-title">Squad skill profile</h2><p class="panel-subtitle">Player ratings across key areas</p></div></div><div id="performance-chart"></div></section>' +
+      '<div id="team-browser"></div>' +
+      '<div class="detail-columns"><section class="detail-panel"><h2 class="panel-title">Attendance</h2><p class="panel-subtitle">Team session records</p>' + attendance + '</section>' +
+      '<section class="detail-panel"><h2 class="panel-title">Announcements</h2><p class="panel-subtitle">What the team should know</p><div class="notice-list">' + announcements + '</div></section></div></article>';
   }
   function renderDetail() {
     const host = document.getElementById('sport-detail-content');
@@ -281,60 +294,6 @@
     };
     drawTeam();
 
-    const regForm = document.getElementById('registration-form');
-
-    function prefillRegistration(authDetail) {
-      const user = authDetail?.user || window.AIA_AUTH?.user;
-      if (!user || !regForm) return;
-      const nameInput = regForm.querySelector('[name="name"]');
-      const emailInput = regForm.querySelector('[name="email"]');
-      if (nameInput && !nameInput.value && user.user_metadata?.full_name) {
-        nameInput.value = user.user_metadata.full_name;
-      }
-      if (emailInput && !emailInput.value && user.email) {
-        emailInput.value = user.email;
-      }
-    }
-
-    prefillRegistration();
-    document.addEventListener('aia:auth-ready', function (e) {
-      prefillRegistration(e.detail);
-    });
-
-    regForm.addEventListener('submit', async function (event) {
-      event.preventDefault();
-      const auth = window.AIA_AUTH || {};
-      if (!auth.client || !auth.user) {
-        const next = encodeURIComponent(location.pathname.split('/').pop() + location.search + '#registration');
-        window.location.href = 'auth.html?mode=login&next=' + next;
-        return;
-      }
-
-      const formData = new FormData(regForm);
-      const fullName = String(formData.get('name') || '').trim();
-      const email = String(formData.get('email') || '').trim();
-      const submitBtn = regForm.querySelector('button[type="submit"]');
-      submitBtn.disabled = true;
-
-      try {
-        const { error } = await auth.client.from('sport_registrations').insert({
-          user_id: auth.user.id,
-          sport_id: sport.id,
-          sport_name: sport.name,
-          full_name: fullName,
-          email: email,
-          status: 'pending'
-        });
-        if (error) throw error;
-        notify('Request sent for ' + sport.name + '! Your coach will review it.');
-        regForm.reset();
-        prefillRegistration();
-      } catch (err) {
-        notify(err.message || 'Could not submit registration. Make sure the sport_registrations table exists in Supabase.');
-      } finally {
-        submitBtn.disabled = false;
-      }
-    });
   }
   document.addEventListener('DOMContentLoaded', function () {
     renderCategories();

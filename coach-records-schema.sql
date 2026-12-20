@@ -200,6 +200,25 @@ alter table public.sport_registrations add column if not exists created_at times
 create unique index if not exists sport_registrations_id_unique on public.sport_registrations(id);
 create index if not exists sport_registrations_status_sport_date_idx on public.sport_registrations(status, sport_id, created_at desc);
 create index if not exists sport_registrations_user_sport_idx on public.sport_registrations(user_id, sport_id);
+-- Prevent duplicate active join requests for one student and sport. Keep existing rows untouched;
+-- if duplicates already exist, the coach dashboard compacts them and this index waits until cleanup.
+do $$
+begin
+  if not exists (
+    select 1
+    from public.sport_registrations
+    where status in ('pending', 'approved')
+    group by user_id, sport_id
+    having count(*) > 1
+  ) then
+    create unique index if not exists sport_registrations_one_active_per_user_sport_uidx
+      on public.sport_registrations(user_id, sport_id)
+      where status in ('pending', 'approved');
+  else
+    raise notice 'Active duplicate sport requests exist; compact or remove duplicate rows before adding the unique request index.';
+  end if;
+end;
+$$;
 
 alter table public.student_profiles enable row level security;
 alter table public.sport_registrations enable row level security;

@@ -611,6 +611,10 @@ body[data-theme="light"] .sport-detail {
   white-space: nowrap;
 }
 
+.registration-card-link { grid-template-columns: minmax(0, 1fr) auto; }
+.registration-card-link .registration-heading { grid-column: 1; }
+.registration-cta { grid-column: 2; white-space: nowrap; }
+
 .stat-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -695,25 +699,6 @@ body[data-theme="light"] .sport-detail .stat-item {
   box-shadow: 0 10px 24px color-mix(in srgb, var(--sport-tone) 16%, transparent);
 }
 
-.sport-dashboard-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.sport-dashboard-grid>.detail-panel {
-  min-width: 0;
-  margin: 0;
-}
-
-.sport-dashboard-grid>.team-browser {
-  grid-column: 1 / -1;
-  min-width: 0;
-  margin: 0;
-}
-
 .detail-panel {
   margin-bottom: 16px;
   padding: 21px;
@@ -733,11 +718,6 @@ body[data-theme="light"] .sport-detail .stat-item {
 
 .panel-heading .panel-title {
   font-size: 14px;
-}
-
-.sport-dashboard-grid .panel-title {
-  font-weight: 600;
-  letter-spacing: .025em;
 }
 
 .panel-subtitle {
@@ -1263,6 +1243,10 @@ body[data-theme="light"] .sport-detail .session-step { border-color:color-mix(in
   .registration-card {
     grid-template-columns: 1fr;
   }
+  .registration-card-link .registration-cta {
+    grid-column: 1;
+    justify-self: start;
+  }
   .detail-columns {
     gap: 12px;
   }
@@ -1660,5 +1644,493 @@ body[data-theme="light"] .sport-detail .staff-row > span {
 @media (max-width: 700px) {
   .sports-page:not(.sport-detail-page) .sport-art {
     min-height: 150px;
+  }
+}
+
+/* Light sports theme: neutral surfaces with restrained sport accents. */
+body[data-theme="light"] .sports-page {
+  --page-bg: #f4f6f9;
+  --surface: #fff;
+  --surface-raised: #f5f7fa;
+  --text: #1b2735;
+  --muted: #526173;
+  --rule: #dbe2ea;
+  --card-shadow: 0 10px 26px rgb(21 33 50 / 7%);
+}
+
+body[data-theme="light"] .sports-page:not(.sport-detail-page) .category-hero {
+  border-color: #dbe2ea;
+  background: radial-gradient(ellipse at 82% 20%, color-mix(in srgb, var(--sport-tone) 7%, transparent), transparent 37%), linear-gradient(135deg, #fff, #f7f9fc);
+  box-shadow: 0 12px 30px rgb(21 33 50 / 7%);
+}
+body[data-theme="light"] .sports-page:not(.sport-detail-page) .category-heading .eyebrow {
+  color: #425268;
+}
+body[data-theme="light"] .sports-page:not(.sport-detail-page) .category-hint b {
+  color: #176e68;
+}
+body[data-theme="light"] .sports-page:not(.sport-detail-page) .sport-tile {
+  border-color: #d9e1ea;
+  background: #fff;
+  box-shadow: 0 8px 22px rgb(21 33 50 / 6%);
+}
+body[data-theme="light"] .sports-page:not(.sport-detail-page) .sport-tile:hover,
+body[data-theme="light"] .sports-page:not(.sport-detail-page) .sport-tile:focus-visible {
+  border-color: color-mix(in srgb, var(--tile-tone) 42%, #65758a);
+  box-shadow: 0 13px 28px rgb(21 33 50 / 10%);
+}
+body[data-theme="light"] .sports-page:not(.sport-detail-page) .sport-art {
+  background: #e9eef4;
+}
+body[data-theme="light"] .sports-page:not(.sport-detail-page) .sport-art img {
+  filter: none;
+}
+body[data-theme="light"] .sports-page:not(.sport-detail-page) .sport-index {
+  border-color: color-mix(in srgb, var(--tile-tone) 36%, #65758a);
+  color: #1f2d3d;
+  background: rgb(255 255 255 / 94%);
+}
+body[data-theme="light"] .sports-page:not(.sport-detail-page) .sport-card-copy {
+  border-top: 1px solid #e5eaf0;
+  background: linear-gradient(110deg, color-mix(in srgb, var(--tile-tone) 5%, #fff), #fff 68%);
+}
+body[data-theme="light"] .sports-page:not(.sport-detail-page) .sport-card-copy h3 {
+  color: #1b2735;
+}
+body[data-theme="light"] .sports-page:not(.sport-detail-page) .sport-card-copy p {
+  color: #526173;
+}
+body[data-theme="light"] .sports-page:not(.sport-detail-page) .sport-card-arrow {
+  border-color: #9aa8b8;
+  color: #33445a;
+  background: #fff;
+}
+body[data-theme="light"] .sports-page:not(.sport-detail-page) .sport-tile:hover .sport-card-arrow {
+  background: #f1f4f8;
+}
+body[data-theme="light"] .sports-page:not(.sport-detail-page) .sports-invite {
+  border-color: #dbe2ea;
+  background: linear-gradient(100deg, #fff, #f7f9fc);
+}
+
+body[data-theme="light"] .sport-detail {
+  --sport-ink: #fff;
+  --sport-tone-text: #1b2735;
+}
+body[data-theme="light"] .sport-detail .sport-banner {
+  border-color: #d9e1ea;
+  background: radial-gradient(ellipse at 78% 17%, color-mix(in srgb, var(--sport-tone) 8%, transparent), transparent 43%), linear-gradient(135deg, #fff, color-mix(in srgb, var(--sport-tone) 5%, #f7f9fc));
+  box-shadow: 0 12px 30px rgb(21 33 50 / 7%);
+}
+body[data-theme="light"] .sport-detail .sport-banner::before {
+  border-color: color-mix(in srgb, var(--sport-tone) 22%, #cbd5e1);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--sport-tone) 9%, transparent), color-mix(in srgb, var(--sport-tone) 4%, transparent));
+}
+body[data-theme="light"] .sport-detail .sport-banner::after {
+  border-color: rgb(51 65 85 / 17%);
+}
+body[data-theme="light"] .sport-detail .sport-banner-art {
+  opacity: .94;
+  mix-blend-mode: normal;
+  filter: saturate(1.02) drop-shadow(0 12px 24px rgb(31 41 55 / 14%));
+}
+body[data-theme="light"] .sport-detail .sport-banner .eyebrow,
+body[data-theme="light"] .sport-detail .sport-banner .sport-motto {
+  color: #46566b;
+}
+body[data-theme="light"] .sport-detail .detail-panel,
+body[data-theme="light"] .sport-detail .registration-card {
+  border-color: #dbe2ea;
+  background: #fff;
+  box-shadow: 0 7px 20px rgb(21 33 50 / 5%);
+}
+body[data-theme="light"] .sport-detail .stat-item {
+  border-color: #dbe2ea;
+  border-top-color: color-mix(in srgb, var(--sport-tone) 38%, #dbe2ea);
+  background: #fff;
+  box-shadow: 0 6px 18px rgb(21 33 50 / 5%);
+}
+body[data-theme="light"] .sport-detail .team-browser {
+  border-color: #d7e0e9;
+  background: linear-gradient(140deg, color-mix(in srgb, var(--sport-tone) 5%, #fff), #f8fafc 70%);
+  box-shadow: 0 8px 22px rgb(21 33 50 / 5%);
+}
+body[data-theme="light"] .sport-detail .select-card {
+  border-color: #dbe2ea;
+  border-left-color: color-mix(in srgb, var(--sport-tone) 42%, #64748b);
+  background: color-mix(in srgb, var(--sport-tone) 5%, #fff);
+}
+body[data-theme="light"] .sport-detail .select-card[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--sport-tone) 32%, #64748b);
+  border-left-color: color-mix(in srgb, var(--sport-tone) 48%, #334155);
+  background: color-mix(in srgb, var(--sport-tone) 11%, #fff);
+  box-shadow: 0 0 0 1px #cbd5e1, 0 8px 20px rgb(21 33 50 / 6%);
+}
+body[data-theme="light"] .sport-detail .roster-panel,
+body[data-theme="light"] .sport-detail .lineup-panel,
+body[data-theme="light"] .sport-detail .activity-panel,
+body[data-theme="light"] .sport-detail .match-format,
+body[data-theme="light"] .sport-detail .lane-row,
+body[data-theme="light"] .sport-detail .session-step {
+  border-color: #dbe2ea;
+  background: #fff;
+}
+body[data-theme="light"] .sport-detail .roster-row,
+body[data-theme="light"] .sport-detail .match-side > span,
+body[data-theme="light"] .sport-detail .formation-stage {
+  border-color: #e1e7ef;
+  background: #f7f9fc;
+}
+body[data-theme="light"] .sport-detail .staff-row > span {
+  border-color: #dbe2ea;
+  background: #f7f9fc;
+}
+body[data-theme="light"] .sport-detail .draw-table tbody tr:nth-child(odd) {
+  background: #f5f7fa;
+}
+
+/* Let player names and positions scan like a team sheet across every sport. */
+.sport-detail .roster-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sport-detail .roster-row {
+  grid-template-columns: 42px minmax(0, 1fr);
+  grid-template-areas: "number name" "number position";
+  align-content: center;
+  gap: 5px 12px;
+  min-height: 74px;
+  padding: 10px 13px;
+  border: 1px solid color-mix(in srgb, var(--sport-tone) 20%, var(--rule));
+  border-left: 3px solid color-mix(in srgb, var(--sport-tone) 52%, var(--rule));
+  border-radius: 14px;
+  background: linear-gradient(115deg, color-mix(in srgb, var(--sport-tone) 8%, var(--surface)), var(--surface) 65%);
+  box-shadow: 0 5px 14px rgb(0 0 0 / 8%);
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.sport-detail .roster-row:hover {
+  border-color: color-mix(in srgb, var(--sport-tone) 42%, var(--rule));
+  box-shadow: 0 8px 18px rgb(0 0 0 / 11%);
+  transform: translateY(-1px);
+}
+
+.sport-detail .player-number {
+  grid-area: number;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 24%);
+  font-size: 12px;
+}
+
+.sport-detail .player-name {
+  grid-area: name;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.sport-detail .player-position {
+  grid-area: position;
+  justify-self: start;
+  gap: 7px;
+  min-width: 0;
+  text-align: left;
+}
+
+.sport-detail .player-position > span {
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.sport-detail .listed-roster-panel .roster-head > span {
+  padding: 6px 10px;
+  border: 1px solid color-mix(in srgb, var(--sport-tone) 24%, var(--rule));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sport-tone) 8%, var(--surface));
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .sport-detail .roster-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 430px) {
+  .sport-detail .roster-row {
+    grid-template-columns: 38px minmax(0, 1fr);
+    min-height: 68px;
+    gap: 4px 10px;
+    padding: 9px 10px;
+  }
+
+  .sport-detail .player-number {
+    width: 36px;
+    height: 36px;
+  }
+
+  .sport-detail .player-position {
+    flex-wrap: wrap;
+  }
+}
+
+/* Sport detail pages */
+.sport-detail-page {
+  width: min(100%, 1180px);
+}
+
+.sport-detail {
+  display: grid;
+  min-width: 0;
+  gap: 22px;
+}
+
+.sport-detail > *,
+.sport-detail .detail-columns > * {
+  min-width: 0;
+}
+
+.sport-detail .sport-banner,
+.sport-detail .registration-card,
+.sport-detail .detail-panel,
+.sport-detail .team-browser,
+.sport-detail .roster-panel,
+.sport-detail .detail-columns,
+.sport-detail .stat-strip {
+  margin: 0;
+}
+
+.sport-detail .sport-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .88fr);
+  align-items: center;
+  min-height: clamp(220px, 25vw, 330px);
+  padding: 0;
+  overflow: hidden;
+}
+
+.sport-detail .sport-banner::before,
+.sport-detail .sport-banner::after {
+  content: none;
+}
+
+.sport-detail .sport-banner-copy {
+  position: relative;
+  z-index: 1;
+  max-width: none;
+  padding: clamp(24px, 4vw, 52px);
+}
+
+.sport-detail .sport-banner h1 {
+  font-size: clamp(38px, 5.5vw, 70px);
+}
+
+.sport-detail .sport-banner .sport-motto {
+  max-width: 36ch;
+  font-size: clamp(15px, 1.5vw, 19px);
+  line-height: 1.5;
+}
+
+.sport-detail .sport-banner-art {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 0 auto;
+  width: 45%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 1;
+  mix-blend-mode: normal;
+  filter: none;
+  mask-image: linear-gradient(to right, transparent, #000 14%);
+}
+
+.sport-detail .registration-card {
+  padding: 18px clamp(18px, 3vw, 32px);
+}
+
+.sport-detail .season-stats {
+  display: grid;
+  gap: 13px;
+}
+
+.sport-detail .season-stats-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sport-detail .season-stats-heading .eyebrow,
+.sport-detail .performance-panel .eyebrow {
+  margin: 0 0 5px;
+}
+
+.sport-detail .season-stats-heading h2 {
+  margin: 0;
+  font-size: clamp(22px, 2.5vw, 30px);
+  letter-spacing: -.035em;
+}
+
+.sport-detail .season-stats-heading > span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.sport-detail .stat-strip {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sport-detail .stat-item {
+  min-height: 120px;
+  padding: clamp(15px, 2vw, 24px);
+}
+
+.sport-detail .stat-item .stat-label,
+.sport-detail .stat-leader span {
+  font-size: 12px;
+}
+
+.sport-detail .stat-item .stat-value {
+  font-size: clamp(26px, 3vw, 38px);
+}
+
+.sport-detail .stat-item .stat-leader strong {
+  font-size: 14px;
+}
+
+.sport-detail .detail-panel,
+.sport-detail .team-browser {
+  padding: clamp(18px, 2.5vw, 30px);
+}
+
+.sport-detail .performance-panel .panel-heading {
+  margin-bottom: 14px;
+}
+
+.sport-detail .panel-title {
+  font-size: clamp(17px, 2vw, 22px);
+  letter-spacing: -.015em;
+}
+
+.sport-detail .panel-subtitle {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.sport-detail .skill-empty-state {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  border: 1px dashed var(--rule);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.sport-detail .skill-empty-mark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border-radius: 11px;
+  color: var(--sport-tone-text);
+  background: var(--sport-ink);
+}
+
+.sport-detail .skill-empty-state strong {
+  font-size: 14px;
+}
+
+.sport-detail .skill-empty-state p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.sport-detail .chart-wrap {
+  grid-template-columns: minmax(0, 1fr) minmax(110px, 180px);
+  align-items: center;
+  gap: 18px;
+}
+
+.sport-detail .chart-legend {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sport-detail .roster-panel {
+  padding: clamp(16px, 2vw, 24px);
+}
+
+.sport-detail .roster-head h3,
+.sport-detail .team-intro h2 {
+  font-size: clamp(19px, 2vw, 25px);
+}
+
+.sport-detail .roster-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sport-detail .detail-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 760px) {
+  .sport-detail {
+    gap: 15px;
+  }
+
+  .sport-detail .sport-banner {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 150px;
+  }
+
+  .sport-detail .sport-banner-art {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 150px;
+    mask-image: none;
+  }
+
+  .sport-detail .stat-strip,
+  .sport-detail .detail-columns,
+  .sport-detail .roster-list,
+  .sport-detail .chart-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sport-detail .stat-item {
+    min-height: 90px;
+  }
+
+  .sport-detail .skill-empty-state {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 430px) {
+  .sport-detail .registration-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sport-detail .registration-cta {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .sport-detail .season-stats-heading,
+  .sport-detail .roster-head {
+    align-items: flex-start;
+    flex-wrap: wrap;
   }
 }

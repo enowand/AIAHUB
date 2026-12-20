@@ -1,13 +1,13 @@
 /* AIA Hub sample sports content. Replace sample names, figures and notices later. */
 (function () {
-  const firstNames = ['Amara','Isaac','Samuel','Joel','Esther','Brian','Ruth','Grace','David','Mercy','Daniel','Faith','Kevin','Sarah','Moses','Peter','Janet','Martin','Rose','Patrick','Lydia','Allan','Joy','Dennis','Irene','Simon','Ethan','Agnes','Robert','Hellen','Andrew','Peace','Miriam','Charles','Ronald','Juliet','Timothy','Sylvia','Ben','Dorcas'];
+  const firstNames = ['Vincent','Isaac','Samuel','Joel','Esther','Brian','Ruth','Grace','David','Mercy','Daniel','Faith','Kevin','Sarah','Moses','Peter','Janet','Martin','Rose','Patrick','Lydia','Allan','Joy','Dennis','Irene','Simon','Ethan','Agnes','Robert','Hellen','Andrew','Peace','Miriam','Charles','Ronald','Juliet','Timothy','Sylvia','Ben','Dorcas'];
   const lastNames = ['Okello','Tumusiime','Otim','Kato','Atim','Mugisha','Namara','Nalubega','Ssempala','Akello','Namusoke','Wekesa','Nambi','Byaruhanga','Auma','Okwir','Lwanga','Nakitto','Isabirye','Kiyingi','Nabirye','Mwesigwa','Kizza','Nansubuga','Akena','Mirembe','Kintu','Nabukeera','Lubega','Ategeka'];
   // Edit these labels and the per-sport stats arrays below to change the summary cards.
   const statLeaderLabels = {
-    football:['Most appearances','Top scorer','Most clean sheets'],
-    basketball:['Most games played','Top scorer','Most wins'],
-    'table-tennis':['Most matches','Most sets won','Most active'],
-    volleyball:['Most appearances','Most sets won','Most wins'],
+    football:['Top assit','Top scorer','Most clean sheets'],
+    basketball:['Most appearances','Most Guard','Most backets'],
+    'table-tennis':['Seed','Most improved','Best doubles team'],
+    volleyball:['Most appearances','Most sets won','Best Saves'],
     netball:['Most appearances','Top scorer','Most wins'],
     swimming:['Most active','Most personal bests','Most sessions'],
     chess:['Most active','Most matches','Most wins'],
@@ -38,38 +38,38 @@
 
   const listedRosters = {
     football:[
-      {name:'Christian Maichibi',number:'8',position:'Midfielder'},
+      {name:'Christian Maicibi',number:'8',position:'Midfielder'},
       {name:'Theresa Alice Kwagala',number:'5',position:'Defender'},
       {name:'Nankundah Naomi Rodah',number:'6',position:'Defender'},
       {name:'Joel Mbabazi',number:'5',position:'Defender'},
-      {name:'Gabriel Namakula',number:'44',position:'Fullback'},
-      {name:'Ashly Ampumuza',number:'6',position:'Central defensive midfielder'},
-      {name:'Shavazuri',number:'8',position:'Right back'},
+      {name:'Gabriel Namakoola',number:'44',position:'Fullback'},
+      {name:'Ashlyn Ampumuza',number:'6',position:'Central defensive midfielder'},
+      {name:'Shlava Zuri',number:'8',position:'Right back'},
       {name:'Lisa Mbabazi',number:'19',position:'Striker'},
-      {name:'Lydia Jjjjore',number:'7',position:'Left winger'}
+      {name:'Lydia Ajore',number:'7',position:'Left winger'}
     ],
     basketball:[
       {name:'Glenn Peter',number:'21',position:'Small forward'},
-      {name:'Prudence Chirabo',number:'10',position:'Guard'},
+      {name:'Prudence Kirabo',number:'10',position:'Guard'},
       {name:'Don Mark',number:'8',position:'Point guard / Shooting guard'},
-      {name:'Christian Maichibi',number:'8',position:'Centre'},
-      {name:'Shavazuri',number:'8',position:'Not specified'},
+      {name:'Christian Maicibi',number:'8',position:'Centre'},
+      {name:'Shlava Zuri',number:'8',position:'Not specified'},
       {name:'Noella Nimaro',number:'77',position:'Centre'},
       {name:'Lisa Mbabazi',number:'19',position:'Shooting guard'},
-      {name:'Stephanie Leka',number:'30',position:'Small forward'},
+      {name:'Stephanie Lake',number:'30',position:'Small forward'},
       {name:'Natalia Mar',number:'17',position:'Centre'},
-      {name:'Lydia Jjjjore',number:'30',position:'Small forward / Point guard'}
+      {name:'Lydia Ajore',number:'30',position:'Small forward / Point guard'}
     ],
     netball:[
       {name:'Daniela Bakunganye',number:'12',position:'Centre / Wing attack'},
       {name:'Melanie Ainomugisha',number:'9',position:'Goal keeper / Goal defence'},
       {name:'Melissa Nayebare',number:'8',position:'Goal attack / Goal shooter'},
       {name:'Rwabs Ainemabazi',number:'14',position:'Goal attack / Goal shooter / Wing attack'},
-      {name:'Prudence Chirabo',number:'10',position:'Centre / Wing attack'},
+      {name:'Prudence Kirabo',number:'10',position:'Centre / Wing attack'},
       {name:'Jaydene Rose Nyemera',number:'3',position:'Wing defence / Goal keeper'},
       {name:'Darlene Ashaba',number:'00',position:'Defender / Goal keeper'},
       {name:'Danasha Atuheirwe',number:'12',position:'Centre / Wing attack / Wing defence'},
-      {name:'Lydia Jjjjore',number:'1',position:'Centre / Goal attack'}
+      {name:'Lydia Ajore',number:'1',position:'Centre / Goal attack'}
     ],
     volleyball:[
       {name:'Melanie Ainomugisha',number:'9',position:'Not specified'},
@@ -78,16 +78,16 @@
       {name:'Nankundah Naomi Rodah',number:'6',position:'Position 4 · Receiver'},
       {name:'Joel Mbabazi',number:'3',position:'Setter'},
       {name:'Gabriel Namakula',number:'44',position:'Receiver'},
-      {name:'Ashly Ampumuza',number:'—',position:'Not specified'},
-      {name:'Shavazuri',number:'8',position:'Not specified'},
+      {name:'Ashlyn Ampumuza',number:'—',position:'Not specified'},
+      {name:'Shlava Zuri',number:'8',position:'Not specified'},
       {name:'Stephanie Murungi',number:'10',position:'Position 1 · Receiver'},
       {name:'Natalia Mar',number:'17',position:'Not specified'},
       {name:'Hollie Mikisa',number:'7',position:'Receiver'},
-      {name:'Lydia Jjjjore',number:'6',position:'Receiver / Setter'}
+      {name:'Lydia Ajore',number:'6',position:'Receiver / Setter'}
     ],
     swimming:[
       {name:'Nankundah Naomi Rodah',number:'—',position:'Not specified'},
-      {name:'Gabriel Namakula',number:'—',position:'Not specified'}
+      {name:'Gabriel Namakoola',number:'—',position:'Not specified'}
     ]
   };
   // Additional clearly legible entries transcribed from the supplied roster photos.
@@ -99,7 +99,7 @@
       {name:'Magisha Emmanuel',number:'10',position:'Winger'},
       {name:'Adonai Lutalo',number:'19',position:'Striker'},
       {name:'Elijah Jakisa',number:'7',position:'Central midfielder'},
-      {name:'Shana Lindime',number:'9',position:'Striker'},
+      {name:'Shana Lindiwe',number:'9',position:'Striker'},
       {name:'Gamaliel Mwaka',number:'7',position:'Defender'},
       {name:'Mic Christian',number:'11',position:'Centre forward'},
       {name:'Israel Ryans',number:'10',position:'Right wing'},
@@ -118,7 +118,7 @@
       {name:'Aidan Samuel',number:'10',position:'Striker'},
       {name:'Ladasha Rita',number:'1',position:'Goalkeeper'},
       {name:'Mark Mawanda Samuel Kirabo',number:'19',position:'Not specified'},
-      {name:'Marcus Kateregga',number:'25',position:'Right back'},
+      {name:'Mcarius Kateregga',number:'25',position:'Right back'},
       {name:'Shayaan Royal',number:'29',position:'Striker'},
       {name:'Elisha Moses',number:'7',position:'Right winger'},
       {name:'Blessings Divine R.',number:'19',position:'Centre back'},
@@ -152,7 +152,7 @@
       {name:'Abba Kazora',number:'26',position:'Point guard'},
       {name:'Jae-Dan Kazora',number:'13',position:'Point guard'},
       {name:'Amanda Sheryl',number:'3',position:'Not specified'},
-      {name:'Graciella Namuleme',number:'—',position:'Not specified'},,
+      {name:'Graciella Namuleme',number:'—',position:'Not specified'},
       {name:'Ellene Siima',number:'9',position:'Not specified'},
       {name:'Eminat Eleazer',number:'—',position:'Not specified'},
 
@@ -161,7 +161,7 @@
       {name:'Aliyah Krystal',number:'07',position:'Wing attack / Centre'},
       {name:'Shalom Musige',number:'22',position:'Wing attack / Goal attack'},
       {name:'Naysa Akotem',number:'—',position:'Not specified'},
-      {name:'Graciella Namuleme',number:'—',position:'Not specified'},,
+      {name:'Graciella Namuleme',number:'—',position:'Not specified'},
       {name:'Shannon Darren',number:'—',position:'Not specified'},
       {name:'Briella Birungi',number:'—',position:'Not specified'},
       {name:'Eminat Eleazer',number:'—',position:'Not specified'},
@@ -179,7 +179,7 @@
       {name:'Ethan Mubiru',number:'77',position:'Setter'},
       {name:'Shalom Musige',number:'22',position:'Receiver'},
       {name:'Rhesa Peace K.',number:'—',position:'Setter / Receiver'},
-      {name:'Marcus Kateregga',number:'5',position:'Attacker'},
+      {name:'Mcarius Kateregga',number:'5',position:'Attacker'},
       {name:'Mark Mawanda Samuel Kirabo',number:'19',position:'Not specified'},
       {name:'Ellene Siima',number:'9',position:'Not specified'},
       {name:'Eminat Eleazer',number:'—',position:'Not specified'},
@@ -187,10 +187,10 @@
       {name:'Ladasha Rita',number:'1',position:'Not specified'},
       {name:'Graciella Namuleme',number:'—',position:'Not specified'},
       {name:'Isaac Mikisa',number:'—',position:'Setter'},
-      {name:'Ella Wanda',number:'—',position:'Not specified'},
+      {name:'Earla Wanda',number:'—',position:'Not specified'},
       {name:'Enoch Wanda',number:'—',position:'Middle blocker'},
       {name:'Noella Nimaro',number:'—',position:'Not specified'},
-      {name:'Stephanie Leka',number:'—',position:'Not specified'}
+      {name:'Stephanie Lake',number:'—',position:'Not specified'}
     ],
     swimming:[
       {name:'Rafaella Upendo',number:'—',position:'Not specified'},
@@ -214,9 +214,9 @@
       {name:'Ladasha Rita',number:'1',position:'Not specified'},
       {name:'Johnson Prince',number:'—',position:'Not specified'},
       {name:'Glenn Peter',number:'—',position:'Not specified'},
-      {name:'Christian Maichibi',number:'—',position:'Not specified'},
+      {name:'Christian Maicibi',number:'—',position:'Not specified'},
       {name:'Enoch Wanda',number:'—',position:'Not specified'},
-      {name:'Gabriel Namakula',number:'—',position:'Not specified'}
+      {name:'Gabriel Namakoola',number:'—',position:'Not specified'}
     ]
   };
   Object.keys(additionalRosters).forEach(function (sportId) {
@@ -288,12 +288,7 @@
     sport.chart = Array.from({length:12}, function (_, month) {
       return 8 + ((month * 7 + sport.id.length * 5 + month * month) % 22);
     });
-    sport.attendance = [
-      {date:'Mon 10 Nov', present:10 + sport.id.length % 5, absent:2},
-      {date:'Wed 12 Nov', present:9 + sport.id.length % 4, absent:3},
-      {date:'Mon 17 Nov', present:11 + sport.id.length % 3, absent:1},
-      {date:'Wed 19 Nov', present:8 + sport.id.length % 6, absent:2}
-    ];
+    sport.attendance = [];
     sport.announcements = sport.notices.map(function (message, index) {
       return {date:index ? 'Thu 20 Nov' : 'Mon 17 Nov', message:message};
     });

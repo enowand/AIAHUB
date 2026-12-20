@@ -210,17 +210,29 @@
     }
     note.classList.remove("sync-warning"); setIdentity(); note.textContent = auth.user ? "Profile saved to your account." : "Preview profile saved on this device.";
   }
-  function savePhoto(event) {
-    const file = event.target.files?.[0]; if (!file) return;
-    const image = new Image(), reader = new FileReader();
-    reader.onload = () => { image.onload = () => {
-      const size = 420, canvas = document.createElement("canvas"); canvas.width = size; canvas.height = size;
-      const ctx = canvas.getContext("2d"), scale = Math.max(size / image.width, size / image.height), w = image.width * scale, h = image.height * scale;
-      ctx.drawImage(image, (size - w) / 2, (size - h) / 2, w, h);
-      const data = canvas.toDataURL("image/jpeg", .78); localStorage.setItem("aia-student-avatar:" + (auth.user?.id || "guest"), data);
-      const preview = document.getElementById("profile-photo-preview"); preview.style.backgroundImage = 'url("' + data + '")'; preview.textContent = ""; setIdentity();
-    }; image.src = reader.result; };
-    reader.readAsDataURL(file);
+  async function savePhoto(event) {
+    const input = event.target, file = input.files?.[0]; if (!file) return;
+    const note = document.getElementById("profile-feedback");
+    if (file.size > 8 * 1024 * 1024) {
+      if (note) note.textContent = "Choose a photo smaller than 8 MB.";
+      input.value = "";
+      return;
+    }
+    if (note) note.textContent = "Preparing your photo…";
+    try {
+      const prepared = await window.AIA_PORTAL.prepareProfilePhoto(file, { size: 420, square: true, quality: 0.78 });
+      const storageKey = "aia-student-avatar:" + (auth.user?.id || "guest");
+      localStorage.setItem(storageKey, prepared.dataUrl);
+      const preview = document.getElementById("profile-photo-preview");
+      preview.style.backgroundImage = 'url("' + prepared.dataUrl + '")';
+      preview.textContent = "";
+      setIdentity();
+      if (note) note.textContent = "Profile photo updated on this device.";
+    } catch (error) {
+      if (note) note.textContent = error.message || "Could not save this photo. Try a JPG, PNG, or WebP image.";
+    } finally {
+      input.value = "";
+    }
   }
   async function init(detail) {
     auth.user = detail?.user || window.AIA_AUTH?.user || null; auth.client = window.AIA_AUTH?.client || null;

@@ -15,6 +15,10 @@ Use a local web server instead of opening index.html directly so browser modules
 
 The browser client settings are in supabase-config.js. A Supabase publishable/anon key is intended for browser use; never put a service-role key or SMTP password in this file. Apply the SQL setup files in the Supabase SQL Editor for the features you use, and keep Row Level Security enabled on user data.
 
+For gallery moderation, apply `admin-content-schema.sql` and then
+`gallery-moderation-schema.sql` in the Supabase SQL Editor. Admins can remove
+uploaded media or hide and restore site photos from Gallery media.
+
 ## Media
 
 Large MP4 files use Git LFS. Install Git LFS before cloning so the video files are downloaded:

@@ -24,6 +24,23 @@
   const optionList = (items, selected) => items.map((item) => '<option value="' + safe(item[0]) + '"' + (item[0] === selected ? " selected" : "") + '>' + safe(item[1]) + "</option>").join("");
   const empty = (title, text) => '<div class="coach-empty"><span aria-hidden="true">✦</span><div><strong>' + safe(title) + '</strong><p>' + safe(text) + "</p></div></div>";
   const dateLabel = (date) => date ? new Date(date + "T12:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "Date not set";
+  function uniqueSportRegistrations(rows) {
+    const selected = new Map();
+    const priority = (status) => {
+      const value = String(status || "pending").toLowerCase();
+      return value === "approved" ? 3 : value === "pending" ? 2 : 1;
+    };
+    (rows || []).forEach((row, index) => {
+      const owner = String(row.user_id || row.email || "").trim().toLowerCase();
+      const sport = String(row.sport_id || "").trim().toLowerCase();
+      const key = owner && sport ? owner + "|" + sport : "row|" + String(row.id || index);
+      const previous = selected.get(key);
+      // Keep one queue/roster entry per student and sport, preferring approved or pending.
+      if (!previous || priority(row.status) > priority(previous.status)) selected.set(key, row);
+    });
+    return Array.from(selected.values());
+  }
+
 
   async function initCoach(auth) {
     const root = document.getElementById("coach-dashboard");
@@ -48,7 +65,7 @@
     let registrations = [], studentProfiles = [], requestLoadError = null, profileLoadError = null;
     if (client && user) {
       const { data, error } = await client.from("sport_registrations").select("*").order("created_at", { ascending: false });
-      if (!error) registrations = data || [];
+      if (!error) registrations = uniqueSportRegistrations(data || []);
       else {
         requestLoadError = error;
         document.getElementById("coach-action-feedback").textContent = "Could not load student requests. If coach-records-schema.sql is already installed, check the sport_registrations table access policy. " + error.message;

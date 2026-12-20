@@ -14,7 +14,7 @@
   const photoChoose = document.getElementById("account-photo-choose");
 
   function initials(name) {
-    return String(name || "AIA").trim().split(/s+/).slice(0, 2)
+    return String(name || "AIA").trim().split(/\s+/).slice(0, 2)
       .map(function (part) { return part.charAt(0); }).join("").toUpperCase() || "A";
   }
 
@@ -66,51 +66,15 @@
     showAccount(window.AIA_AUTH);
   }
 
-  function compressImage(file) {
-    return new Promise(function (resolve, reject) {
-      const objectUrl = URL.createObjectURL(file);
-      const image = new Image();
-      image.onload = function () {
-        const scale = Math.min(1, 512 / Math.max(image.width, image.height));
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.max(1, Math.round(image.width * scale));
-        canvas.height = Math.max(1, Math.round(image.height * scale));
-        const context = canvas.getContext("2d");
-        if (!context) {
-          URL.revokeObjectURL(objectUrl);
-          reject(new Error("Could not prepare the image."));
-          return;
-        }
-        context.drawImage(image, 0, 0, canvas.width, canvas.height);
-        URL.revokeObjectURL(objectUrl);
-        canvas.toBlob(function (blob) {
-          if (!blob) {
-            reject(new Error("Could not prepare the image."));
-            return;
-          }
-          resolve(blob);
-        }, "image/jpeg", 0.86);
-      };
-      image.onerror = function () {
-        URL.revokeObjectURL(objectUrl);
-        reject(new Error("This image could not be opened. Choose a JPG, PNG or WebP image."));
-      };
-      image.src = objectUrl;
-    });
-  }
-
   async function uploadProfilePhoto(file) {
     const auth = window.AIA_AUTH || {};
     if (!auth.client || !auth.user) {
       setFeedback("Sign in again to update your profile picture.", true);
       return;
     }
-    if (!file.type.startsWith("image/")) {
-      setFeedback("Choose an image file.", true);
-      return;
-    }
     if (file.size > 5 * 1024 * 1024) {
       setFeedback("Choose an image smaller than 5 MB.", true);
+      photoInput.value = "";
       return;
     }
 
@@ -118,10 +82,10 @@
     uploadButton.disabled = true;
     setFeedback("Preparing your profile picture…", false);
     try {
-      const imageBlob = await compressImage(file);
+      const preparedPhoto = await window.AIA_PORTAL.prepareProfilePhoto(file, { size: 512, quality: 0.86 });
       const path = auth.user.id + "/avatar.jpg";
       const storage = auth.client.storage.from("profile-photos");
-      const uploaded = await storage.upload(path, imageBlob, {
+      const uploaded = await storage.upload(path, preparedPhoto.blob, {
         cacheControl: "3600",
         contentType: "image/jpeg",
         upsert: true

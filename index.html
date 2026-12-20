@@ -7,6 +7,10 @@
   <title>AIA Hub — School Sports</title>
   
   <link rel="stylesheet" href="cover.css">
+  <style>
+    body.cover-page { background: #0c0d12 !important; background-image: none !important; }
+    body[data-theme="light"].cover-page { background: #f7f7fa !important; background-image: none !important; }
+  </style>
   <script src="script.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
@@ -16,10 +20,14 @@
 </head>
 <body class="cover-page" data-theme="dark">
 
-  <video class="cover-background-video" autoplay muted loop playsinline preload="auto" poster="assets/cover-runner.jpg" aria-hidden="true" tabindex="-1">
-    <source src="assets/videos/Virtual%20Tour.mp4" type="video/mp4">
+  <video class="cover-background-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
+    <source src="assets/videos/Virtual%20Tour2.mp4" type="video/mp4">
   </video>
   <div class="top-stripe" aria-hidden="true"></div>
+  <div class="tour-scene-caption" aria-hidden="true">
+    <strong class="tour-scene-name" id="tour-scene-name">BASKETBALL</strong>
+  </div>
+  <span class="cover-sr-only" id="tour-scene-announcement" aria-live="polite" aria-atomic="true">Basketball</span>
   <div class="site-shell">
     <header class="topbar">
       <a class="brand" href="index.html" aria-label="AIA Hub home">
@@ -62,7 +70,7 @@
         <span class="title-line" id="title-one"></span>
         <span class="title-line second-line" id="title-two"></span>
       </h1>
-      <p class="hero-copy">Every team. Every match. Every moment.</p>
+      <p class="hero-copy">Your team. Each match. Each moment.</p>
       <div class="hero-actions">
         <a class="explore-button" href="sports.html">Explore the Hub <span aria-hidden="true">→</span></a>
         <a class="join-button" href="signup.html">Join AIA Hub</a>
@@ -70,7 +78,7 @@
       <p class="hero-note">Create an account to follow your school teams and keep up with every match.</p>
     </main>
     <footer class="page-footer">
-      <span>One school. Every sport.</span>
+      <span>One Spot. With the Right Sports.</span>
       <span>AIA Hub</span>
     </footer>
   </div>

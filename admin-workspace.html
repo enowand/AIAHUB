@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Admin Workspace | AIA Hub</title>
-  
   <link rel="stylesheet" href="account.css">
   <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="admin.css">
@@ -23,21 +22,167 @@
   <div class="rainbow-stripe" aria-hidden="true"></div>
   <div class="home-shell">
     <header class="topbar">
-      <a class="brand" href="admin-workspace.html" aria-label="AIA Hub admin workspace"><span class="brand-mark"><img src="assets/aia-logo.png" alt=""></span><span class="brand-name" aria-hidden="true"><b>A</b><b>I</b><b>A</b><i> </i><b>H</b><b>u</b><b>b</b></span></a>
-      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
-      <nav class="main-nav" aria-label="Admin navigation"><a class="nav-link blue" href="admin-workspace.html"><span>Overview</span></a><a class="nav-link purple" href="admin-profile.html"><span>My Profile</span></a><a class="nav-link teal" href="admin-media.html"><span>Gallery Media</span></a><a class="nav-link orange" href="admin-announcements.html"><span>Announcements</span></a><a class="nav-link red" href="home.html"><span>Home</span></a></nav>
-      <div class="account-actions"><button class="theme-toggle" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2"></path></svg></button><button class="admin-workspace-logout" id="admin-workspace-logout" type="button">Log out</button></div>
+      <a class="brand" href="admin-workspace.html" aria-label="AIA Hub admin workspace">
+        <span class="brand-mark">
+          <img src="assets/aia-logo.png" alt="">
+        </span>
+        <span class="brand-name" aria-hidden="true">
+          <b>A</b><b>I</b><b>A</b><i> </i><b>H</b><b>u</b><b>b</b>
+        </span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="main-nav" aria-label="Admin navigation">
+        <a class="nav-link blue" href="admin-workspace.html">
+          <span>Overview</span>
+        </a>
+        <a class="nav-link purple" href="admin-profile.html">
+          <span>My Profile</span>
+        </a>
+        <a class="nav-link teal" href="admin-media.html">
+          <span>Gallery Media</span>
+        </a>
+        <a class="nav-link orange" href="admin-announcements.html">
+          <span>Announcements</span>
+        </a>
+        <a class="nav-link red" href="home.html">
+          <span>Home</span>
+        </a>
+      </nav>
+      <div class="account-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2"></path>
+          </svg>
+        </button>
+        <button class="admin-workspace-logout" id="admin-workspace-logout" type="button">Log out</button>
+      </div>
     </header>
     <main class="page-content portal-main admin-workspace-main" id="admin-dashboard">
-      <section class="admin-workspace-heading"><div><span class="admin-workspace-eyebrow">AIA HUB · SYSTEM ADMINISTRATION</span><h1 id="admin-display-name">Admin Workspace</h1><span class="admin-custom-badge" id="admin-profile-badge">Administrator</span><p id="admin-meta-line">Manage account approvals, roles, and sports registrations.</p></div><div class="admin-workspace-avatar" id="admin-avatar">AD</div></section>
-      <section class="admin-workspace-metrics" aria-label="Admin overview"><article class="admin-workspace-metric pink"><span>Access requests</span><strong id="admin-kpi-requests">0</strong><small>Accounts waiting for review</small></article><article class="admin-workspace-metric purple"><span>Assigned roles</span><strong id="admin-kpi-roles">0</strong><small>Approved site accounts</small></article><article class="admin-workspace-metric green"><span>Sports requests</span><strong id="admin-kpi-regs">0</strong><small>Student registrations</small></article></section>
+      <section class="admin-workspace-heading">
+        <div>
+          <span class="admin-workspace-eyebrow">AIA HUB · SYSTEM ADMINISTRATION</span>
+          <h1 id="admin-display-name">Admin Workspace</h1>
+          <span class="admin-custom-badge" id="admin-profile-badge">Administrator</span>
+          <p id="admin-meta-line">Manage account approvals, roles, and sports registrations.</p>
+        </div>
+        <div class="admin-workspace-avatar" id="admin-avatar">AD</div>
+      </section>
+      <section class="admin-workspace-metrics" aria-label="Admin overview">
+        <article class="admin-workspace-metric pink">
+          <span>Access requests</span>
+          <strong id="admin-kpi-requests">0</strong>
+          <small>Accounts waiting for review</small>
+        </article>
+        <article class="admin-workspace-metric purple">
+          <span>Assigned roles</span>
+          <strong id="admin-kpi-roles">0</strong>
+          <small>Approved site accounts</small>
+        </article>
+        <article class="admin-workspace-metric green">
+          <span>Sports requests</span>
+          <strong id="admin-kpi-regs">0</strong>
+          <small>Student registrations</small>
+        </article>
+      </section>
       <p class="admin-workspace-feedback" id="admin-feedback" role="status" aria-live="polite"></p>
-      <section class="admin-workspace-panel account-access-panel"><header><div><span class="admin-workspace-eyebrow pink-label">ACCOUNT ACCESS</span><h2>Requests to review</h2><p>Approve coach and club accounts so they can open their own workspaces.</p></div></header><div class="sport-reg-list" id="admin-requests-list"></div></section>
-      <section class="admin-workspace-panel assigned-roles-panel"><header><div><span class="admin-workspace-eyebrow purple-label">CURRENT ACCESS</span><h2>Assigned roles</h2><p>View the account roles currently active on AIA Hub.</p></div></header><div class="sport-reg-list" id="admin-roles-list"></div></section>
-      <section class="admin-workspace-panel sports-requests-panel"><header><div><span class="admin-workspace-eyebrow green-label">SPORTS</span><h2>Student registrations</h2><p>Review sport requests and their current approval status.</p></div></header><div class="sport-reg-list" id="admin-registrations-list"></div></section>
-      <footer class="admin-workspace-footer"><span>AIA Hub · Administration</span><span>Manage publishing from Gallery Media and Announcements above.</span></footer>
+      <section class="admin-workspace-panel account-access-panel">
+        <header>
+          <div>
+            <span class="admin-workspace-eyebrow pink-label">ACCOUNT ACCESS</span>
+            <h2>Requests to review</h2>
+            <p>Approve coach and club accounts so they can open their own workspaces.</p>
+          </div>
+        </header>
+        <div class="sport-reg-list" id="admin-requests-list"></div>
+      </section>
+      <section class="admin-workspace-panel assigned-roles-panel">
+        <header>
+          <div>
+            <span class="admin-workspace-eyebrow purple-label">CURRENT ACCESS</span>
+            <h2>Assigned roles</h2>
+            <p>View the account roles currently active on AIA Hub.</p>
+          </div>
+        </header>
+        <div class="sport-reg-list" id="admin-roles-list"></div>
+      </section>
+      <section class="admin-workspace-panel sports-requests-panel">
+        <header>
+          <div>
+            <span class="admin-workspace-eyebrow green-label">SPORTS</span>
+            <h2>Student registrations</h2>
+            <p>Review sport requests and their current approval status.</p>
+          </div>
+        </header>
+        <div class="sport-reg-list" id="admin-registrations-list"></div>
+      </section>
+      <footer class="admin-workspace-footer">
+        <span>AIA Hub · Administration</span>
+        <span>Manage publishing from Gallery Media and Announcements above.</span>
+      </footer>
     </main>
   </div>
-  <script>document.getElementById("admin-workspace-logout")?.addEventListener("click",async function(){if(window.supabaseClient?.auth)await window.supabaseClient.auth.signOut();location.href="login.html";});</script>
+  <script>
+    (function () {
+      "use strict";
+      const button = document.getElementById("admin-workspace-logout");
+      if (!button) return;
+
+      function clearLocalSession() {
+        const url = window.AIA_SUPABASE_CONFIG?.url;
+        if (!url) throw new Error("Sign-in settings are unavailable.");
+        const project = new URL(url).hostname.split(".")[0];
+        const key = "sb-" + project + "-auth-token";
+        [window.localStorage, window.sessionStorage].forEach(function (storage) {
+          [key, key + "-code-verifier", key + "-user"].forEach(function (item) {
+            storage.removeItem(item);
+          });
+        });
+      }
+
+      button.addEventListener("click", async function () {
+        if (button.disabled) return;
+        button.disabled = true;
+        button.textContent = "Logging out…";
+        button.setAttribute("aria-busy", "true");
+        let timer;
+        let signedOut = false;
+        try {
+          const client = window.AIA_AUTH?.client;
+          if (client) {
+            const result = await Promise.race([
+              client.auth.signOut({ scope: "local" }),
+              new Promise(function (resolve) {
+                timer = window.setTimeout(function () { resolve(null); }, 4000);
+              })
+            ]);
+            signedOut = Boolean(result && !result.error);
+          }
+        } catch (_) {
+          // A connection error can still be handled by clearing this browser's session.
+        } finally {
+          window.clearTimeout(timer);
+        }
+
+        if (!signedOut) {
+          try {
+            clearLocalSession();
+          } catch (_) {
+            const feedback = document.getElementById("admin-feedback");
+            if (feedback) feedback.textContent = "Could not log out. Check your browser storage settings and try again.";
+            button.disabled = false;
+            button.textContent = "Log out";
+            button.removeAttribute("aria-busy");
+            return;
+          }
+        }
+        window.location.replace("auth.html?mode=login");
+      });
+    })();
+  </script>
 </body>
 </html>

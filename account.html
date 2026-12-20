@@ -26,16 +26,31 @@
       </a>
       <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
       <nav class="main-nav" aria-label="Main navigation">
-        <a class="nav-link red" href="home.html"><span>Home</span></a>
-        <a class="nav-link orange" href="sports.html"><span>Sports</span></a>
-        <a class="nav-link yellow" href="gallery.html"><span>Gallery</span></a>
-        <a class="nav-link teal" href="exercise.html"><span>Exercise</span></a>
-        <a class="nav-link blue" href="about.html"><span>About</span></a>
-        <a class="nav-link pink" href="contact.html"><span>Contact</span></a>
+        <a class="nav-link red" href="home.html">
+          <span>Home</span>
+        </a>
+        <a class="nav-link orange" href="sports.html">
+          <span>Sports</span>
+        </a>
+        <a class="nav-link yellow" href="gallery.html">
+          <span>Gallery</span>
+        </a>
+        <a class="nav-link teal" href="exercise.html">
+          <span>Exercise</span>
+        </a>
+        <a class="nav-link blue" href="about.html">
+          <span>About</span>
+        </a>
+        <a class="nav-link pink" href="contact.html">
+          <span>Contact</span>
+        </a>
       </nav>
       <div class="account-actions">
         <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2"/>
+          </svg>
         </button>
         <a class="login-link" href="login.html">Log in</a>
         <a class="signup-link" href="signup.html">Sign up</a>
@@ -45,13 +60,20 @@
     <main class="page-content my-account-page">
       <section class="my-account-welcome">
         <div class="account-welcome-copy">
-          <p class="account-kicker"><span aria-hidden="true"></span> YOUR AIA HUB ACCOUNT</p>
-          <h1>Welcome back,<br><em id="account-welcome-name">friend.</em></h1>
+          <p class="account-kicker">
+            <span aria-hidden="true"></span> YOUR AIA HUB ACCOUNT
+          </p>
+          <h1>Welcome back,<br>
+            <em id="account-welcome-name">friend.</em>
+          </h1>
           <p>Your account is here when you need it. Keep exploring AIA Hub, then open your dashboard whenever you’re ready.</p>
         </div>
         <a class="account-dashboard-link" id="account-dashboard-link" href="student.html">
           <span class="dashboard-icon" aria-hidden="true">↗</span>
-          <span><small>YOUR SPACE</small><strong>Open dashboard</strong></span>
+          <span>
+            <small>YOUR SPACE</small>
+            <strong>Open dashboard</strong>
+          </span>
         </a>
         <span class="account-orbit orbit-one" aria-hidden="true"></span>
         <span class="account-orbit orbit-two" aria-hidden="true"></span>
@@ -60,19 +82,25 @@
       <div class="my-account-grid">
         <section class="account-panel profile-panel" aria-labelledby="profile-title">
           <div class="account-panel-heading">
-            <div><p class="account-kicker">PROFILE</p><h2 id="profile-title">Your details</h2></div>
+            <div>
+              <p class="account-kicker">PROFILE</p>
+              <h2 id="profile-title">Your details</h2>
+            </div>
             <div class="profile-photo-control">
               <button class="profile-avatar" id="account-avatar" type="button" aria-label="Change profile picture">A</button>
-              <input id="account-photo-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+              <input id="account-photo-input" type="file" accept="image/*" hidden>
               <div class="profile-photo-copy">
                 <strong>Profile picture</strong>
                 <button class="account-photo-button" id="account-photo-choose" type="button">Upload photo</button>
-                <small>JPG, PNG or WebP · up to 5 MB</small>
+                <small>JPG, PNG, WebP, HEIC or HEIF · up to 5 MB</small>
               </div>
             </div>
           </div>
           <p class="account-help">Your email is used to sign in. You can update the name shown around AIA Hub.</p>
-          <div class="account-email-row"><span>Email address</span><strong id="account-email">Loading…</strong></div>
+          <div class="account-email-row">
+            <span>Email address</span>
+            <strong id="account-email">Loading…</strong>
+          </div>
           <form id="account-profile-form">
             <label class="account-field" for="account-full-name">Display name
               <input id="account-full-name" name="fullName" type="text" maxlength="80" autocomplete="name" required>
@@ -88,23 +116,36 @@
           <p class="account-help">Choose how AIA Hub looks on this device. Your choice carries across the site.</p>
           <label class="theme-preference" for="account-theme">
             <span class="theme-symbol" aria-hidden="true">◐</span>
-            <span><strong>Appearance</strong><small>Dark or light theme</small></span>
+            <span>
+              <strong>Appearance</strong>
+              <small>Dark or light theme</small>
+            </span>
             <select id="account-theme" name="theme">
               <option value="dark">Dark</option>
               <option value="light">Light</option>
             </select>
           </label>
-          <a class="preferences-link" href="sports.html">Explore the sports hub <span aria-hidden="true">↗</span></a>
+          <a class="preferences-link" href="sports.html">Explore the sports hub 
+            <span aria-hidden="true">↗</span>
+          </a>
         </section>
 
         <section class="account-panel account-signout-panel" aria-labelledby="session-title">
-          <div><p class="account-kicker">THIS DEVICE</p><h2 id="session-title">Signed in and ready.</h2><p class="account-help">You can sign out here whenever you finish.</p></div>
+          <div>
+            <p class="account-kicker">THIS DEVICE</p>
+            <h2 id="session-title">Signed in and ready.</h2>
+            <p class="account-help">You can sign out here whenever you finish.</p>
+          </div>
           <button class="account-signout-button" id="account-signout" type="button">Sign out</button>
         </section>
       </div>
     </main>
 
-    <footer class="page-footer"><span>One school. Every sport.</span><span>AIA Hub</span><a href="contact.html">Contact</a></footer>
+    <footer class="page-footer">
+      <span>One Spot. With the Right Sports.</span>
+      <span>AIA Hub</span>
+      <a href="contact.html">Contact</a>
+    </footer>
   </div>
 </body>
 </html>

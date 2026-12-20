@@ -383,3 +383,22 @@ body[data-require-role="admin"] .account-actions .admin-workspace-logout {
   .admin-workspace-main .admin-row { grid-template-columns: minmax(0, 1fr); }
   .admin-workspace-main .admin-row .status-pill { justify-self: start; }
 }
+.admin-workspace-heading .admin-workspace-avatar {
+  width: 50px;
+  height: 50px;
+  min-width: 0;
+  flex: 0 0 50px;
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.admin-workspace-heading .admin-workspace-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: inherit;
+}
